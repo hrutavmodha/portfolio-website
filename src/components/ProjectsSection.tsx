@@ -7,7 +7,7 @@ import { PROJECT_THEMES, getTechBadgeClass } from "@/lib/styles";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-20 border-b border-[#24426f]">
+    <section id="projects" className="py-20 border-b border-[#1f1f1f]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-12">
           <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
@@ -26,7 +26,7 @@ export default function ProjectsSection() {
               <article
                 key={project.id}
                 id={project.id}
-                className={`group relative overflow-hidden space-y-6 rounded-2xl border border-[#284c7e] border-l-4 ${theme.borderAccent} bg-[#182e50] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1f3b66] shadow-md shadow-[#0c192d]/50 ${theme.cardHover}`}
+                className={`group relative overflow-hidden space-y-6 rounded-2xl border border-[#2e2e2e] border-l-4 ${theme.borderAccent} bg-[#121212] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1c1c1c] shadow-md shadow-black/50 ${theme.cardHover}`}
               >
                 {project.featuredGlow && (
                   <div
@@ -34,7 +34,7 @@ export default function ProjectsSection() {
                   />
                 )}
 
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#284c7e] pb-5">
+                <div className="relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#2e2e2e] pb-5">
                   <div className="flex items-start gap-4">
                     {project.logoUrl && (
                       <Image
@@ -42,7 +42,7 @@ export default function ProjectsSection() {
                         alt={`${project.title} logo`}
                         width={project.logoWidth ?? 44}
                         height={project.logoHeight ?? 44}
-                        className="h-11 w-auto max-w-[88px] rounded-lg object-contain bg-[#12233f] p-1.5 border border-[#284c7e] shrink-0 mt-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
+                        className="h-11 w-auto max-w-[88px] rounded-lg object-contain bg-[#0a0a0a] p-1.5 border border-[#2e2e2e] shrink-0 mt-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
                       />
                     )}
                     <div>
@@ -73,7 +73,7 @@ export default function ProjectsSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2d5288] bg-[#12233f] hover:bg-[#203f6d] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
                       >
                         <GithubIcon className="h-3.5 w-3.5" />
                         <span>Source</span>
@@ -86,7 +86,7 @@ export default function ProjectsSection() {
                         href={project.docsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2d5288] bg-[#12233f] hover:bg-[#203f6d] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
                       >
                         <span>Readme</span>
                         <ArrowUpRight className="h-3 w-3 text-sky-400" aria-hidden="true" />

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #12233f;
+  --background: #000000;
   --foreground: #f8fafc;
 }
 
@@ -15,7 +15,7 @@
 html {
   scroll-padding-top: 4.5rem;
   scrollbar-width: thin;
-  scrollbar-color: #254470 #0d1a30;
+  scrollbar-color: #333333 #050505;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -30,18 +30,18 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Custom Sapphire Scrollbar (WebKit/Chromium) */
+/* Custom Dark Scrollbar (WebKit/Chromium) */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d1a30;
+  background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: #254470;
+  background: #333333;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #525252;
 }

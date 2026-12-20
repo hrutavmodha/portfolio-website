@@ -5,7 +5,7 @@ import { OPEN_SOURCE_LINK_COLORS } from "@/lib/styles";
 
 export default function OpenSourceSection() {
   return (
-    <section id="open-source" className="py-20 border-b border-[#24426f]">
+    <section id="open-source" className="py-20 border-b border-[#1f1f1f]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-10">
           <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
@@ -17,11 +17,11 @@ export default function OpenSourceSection() {
           </p>
         </div>
 
-        <div className="divide-y divide-[#24426f] border-t border-b border-[#24426f]">
+        <div className="divide-y divide-[#1f1f1f] border-t border-b border-[#1f1f1f]">
           {OPEN_SOURCE.map((item) => (
             <div
               key={item.repo}
-              className="group py-6 px-4 -mx-4 rounded-xl space-y-2.5 transition-all duration-200 hover:bg-[#182e50] hover:border-[#284c7e] border border-transparent hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#0c192d]/50"
+              className="group py-6 px-4 -mx-4 rounded-xl space-y-2.5 transition-all duration-200 hover:bg-[#121212] hover:border-[#2e2e2e] border border-transparent hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/50"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                 <a

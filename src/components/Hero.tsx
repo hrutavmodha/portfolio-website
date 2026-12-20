@@ -6,7 +6,7 @@ import { PERSONAL_INFO } from "@/data/projects";
 
 export default function Hero() {
   return (
-    <section className="py-16 sm:py-24 border-b border-[#24426f]">
+    <section className="py-16 sm:py-24 border-b border-[#1f1f1f]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-8 sm:gap-12">
           <div className="max-w-2xl space-y-6">
@@ -20,29 +20,10 @@ export default function Hero() {
             </div>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-              I am a software developer interested in compilers, web runtimes, and systems programming.
-              I like building projects from first principles to understand how things work under the hood—such as{" "}
-              <a
-                href="#driftjs"
-                className="text-amber-300 hover:text-amber-200 underline underline-offset-4 decoration-amber-400/60 hover:decoration-amber-200 font-medium transition-colors"
-              >
-                DriftJS
-              </a>{" "}
-              (an experimental bytecode-driven UI framework),{" "}
-              <a
-                href="#smex-store"
-                className="text-purple-300 hover:text-purple-200 underline underline-offset-4 decoration-purple-400/60 hover:decoration-purple-200 font-medium transition-colors"
-              >
-                Smex Store
-              </a>{" "}
-              (a full-stack esports &amp; marketplace platform), and researching a deterministic resource model for{" "}
-              <a
-                href="#par-score-calculator"
-                className="text-emerald-300 hover:text-emerald-200 underline underline-offset-4 decoration-emerald-400/60 hover:decoration-emerald-200 font-medium transition-colors"
-              >
-                cricket par scores
-              </a>
-              .
+              I am a <strong className="font-semibold text-white">Final-Year Diploma Student</strong> from{" "}
+              <strong className="font-semibold text-white">India</strong> interested in compilers, web runtimes, and backend systems.
+              I enjoy building software from first principles to understand how things work under the hood,
+              focusing on performance, clean architecture, and reliable full-stack engineering.
             </p>
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">
@@ -64,9 +45,6 @@ export default function Hero() {
                 <span>{PERSONAL_INFO.email}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               </a>
-
-              <span className="text-[#284c7e]" aria-hidden="true">•</span>
-              <span className="text-rose-300 font-mono text-xs">India (IST)</span>
             </div>
           </div>
 
@@ -75,10 +53,10 @@ export default function Hero() {
               <Image
                 src={PERSONAL_INFO.avatarUrl}
                 alt={PERSONAL_INFO.name}
-                width={144}
-                height={144}
+                width={240}
+                height={240}
                 preload
-                className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-[#284c7e] shadow-2xl ring-4 ring-[#1a3258] transition-all duration-300 group-hover:border-amber-400 group-hover:ring-amber-400/40 group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(245,158,11,0.35)]"
+                className="w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full object-cover border-2 border-[#262626] shadow-2xl ring-4 ring-[#171717] transition-all duration-300 group-hover:border-amber-400 group-hover:ring-amber-400/40 group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(245,158,11,0.35)]"
               />
             </div>
           </div>

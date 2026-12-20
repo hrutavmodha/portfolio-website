@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_TITLE = "Hrutav Modha | Software Developer";
+const SITE_TITLE = "Hrutav Modha | Final-Year Diploma Student";
 const SITE_DESCRIPTION =
-  "Personal portfolio of Hrutav Modha. Software developer exploring compilers, bytecode virtual machines, web runtimes, and applied mathematics.";
+  "Personal portfolio of Hrutav Modha, a Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.";
 
 function resolveSiteUrl(): URL | undefined {
   const configured =
@@ -42,7 +42,7 @@ const siteUrl = resolveSiteUrl();
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#12233f",
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description:
-      "Software developer exploring compilers, bytecode virtual machines, web runtimes, and applied mathematics.",
+      "Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.",
     ...(siteUrl ? { url: siteUrl.toString() } : {}),
     siteName: "Hrutav Modha Portfolio",
     type: "website",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: SITE_TITLE,
     description:
-      "Software developer exploring compilers, bytecode virtual machines, web runtimes, and applied mathematics.",
+      "Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.",
     ...(siteUrl ? { images: ["/assets/avatar.jpg"] } : {}),
   },
 };
@@ -99,7 +99,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#12233f] text-[#f8fafc] flex flex-col font-sans selection:bg-amber-400/30 selection:text-amber-200">
+      <body className="min-h-screen bg-[#000000] text-[#f8fafc] flex flex-col font-sans selection:bg-amber-400/30 selection:text-amber-200">
         {children}
       </body>
     </html>

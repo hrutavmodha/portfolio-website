@@ -21,7 +21,7 @@ test("getTechBadgeClass does not suffer substring collisions", () => {
   const astClass = getTechBadgeClass("AST");
   const fastApiClass = getTechBadgeClass("FastAPI");
   assert.notEqual(fastApiClass, astClass);
-  assert.match(fastApiClass, /amber/);
+  assert.match(fastApiClass, /sky/);
 });
 
 test("getTechBadgeClass falls back safely for unknown and prototype keys", () => {

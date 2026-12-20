@@ -87,10 +87,6 @@ const TECH_BADGE_STYLES: Readonly<Record<string, string>> = {
     "bg-blue-500/15 text-blue-300 border-blue-400/30 hover:border-blue-400 hover:bg-blue-500/25",
   python:
     "bg-yellow-500/15 text-yellow-300 border-yellow-400/30 hover:border-yellow-400 hover:bg-yellow-500/25",
-  fastapi:
-    "bg-amber-500/15 text-amber-300 border-amber-400/30 hover:border-amber-400 hover:bg-amber-500/25",
-  pydantic:
-    "bg-yellow-500/15 text-yellow-300 border-yellow-400/30 hover:border-yellow-400 hover:bg-yellow-500/25",
   "applied mathematics":
     "bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:border-emerald-400 hover:bg-emerald-500/25",
   "bytecode vm":
@@ -103,38 +99,12 @@ const TECH_BADGE_STYLES: Readonly<Record<string, string>> = {
     "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
   ast:
     "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
-  "ast transforms":
-    "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
-  "jsx runtime":
-    "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
-  babel:
-    "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
   latex:
     "bg-teal-500/15 text-teal-300 border-teal-400/30 hover:border-teal-400 hover:bg-teal-500/25",
   "node.js":
     "bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:border-emerald-400 hover:bg-emerald-500/25",
-  express:
-    "bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:border-emerald-400 hover:bg-emerald-500/25",
-  supabase:
-    "bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:border-emerald-400 hover:bg-emerald-500/25",
-  react:
-    "bg-cyan-500/15 text-cyan-300 border-cyan-400/30 hover:border-cyan-400 hover:bg-cyan-500/25",
-  mongodb:
-    "bg-green-500/15 text-green-300 border-green-400/30 hover:border-green-400 hover:bg-green-500/25",
-  mysql:
-    "bg-green-500/15 text-green-300 border-green-400/30 hover:border-green-400 hover:bg-green-500/25",
   postgresql:
     "bg-green-500/15 text-green-300 border-green-400/30 hover:border-green-400 hover:bg-green-500/25",
-  docker:
-    "bg-blue-500/15 text-blue-300 border-blue-400/30 hover:border-blue-400 hover:bg-blue-500/25",
-  php:
-    "bg-rose-500/15 text-rose-300 border-rose-400/30 hover:border-rose-400 hover:bg-rose-500/25",
-  laravel:
-    "bg-rose-500/15 text-rose-300 border-rose-400/30 hover:border-rose-400 hover:bg-rose-500/25",
-  "npm package":
-    "bg-rose-500/15 text-rose-300 border-rose-400/30 hover:border-rose-400 hover:bg-rose-500/25",
-  "tailwind css":
-    "bg-sky-500/15 text-sky-300 border-sky-400/30 hover:border-sky-400 hover:bg-sky-500/25",
   "next.js":
     "bg-slate-500/15 text-slate-200 border-slate-400/30 hover:border-slate-300 hover:bg-slate-500/25",
   fastify:

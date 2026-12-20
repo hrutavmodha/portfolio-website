@@ -35,9 +35,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 border-b border-[#24426f]">
+    <section id="contact" className="py-20">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="max-w-xl space-y-5 rounded-2xl border border-[#284c7e] bg-[#182e50] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-sky-400 hover:bg-[#1f3b66] shadow-md shadow-[#0c192d]/50 hover:shadow-[0_14px_35px_-4px_rgba(56,189,248,0.22)] hover:-translate-y-1">
+        <div className="max-w-xl space-y-5 rounded-2xl border border-[#2e2e2e] bg-[#121212] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-sky-400 hover:bg-[#1c1c1c] shadow-md shadow-black/50 hover:shadow-[0_14px_35px_-4px_rgba(56,189,248,0.22)] hover:-translate-y-1">
           <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-sky-400" aria-hidden="true"></span>
             <span>Contact</span>
@@ -58,7 +58,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-slate-300 hover:text-white transition-all duration-200 p-1.5 rounded-lg border border-[#2d5288] bg-[#12233f] hover:bg-[#203f6d] hover:border-sky-400 active:scale-95 cursor-pointer shadow-xs"
+                className="text-slate-300 hover:text-white transition-all duration-200 p-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] hover:border-sky-400 active:scale-95 cursor-pointer shadow-xs"
                 title={copyStatus === "error" ? "Could not copy email address" : "Copy email address"}
                 aria-label="Copy email address"
               >
@@ -79,7 +79,7 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <span className="hidden sm:inline text-[#284c7e]" aria-hidden="true">|</span>
+            <span className="hidden sm:inline text-[#2e2e2e]" aria-hidden="true">|</span>
 
             <a
               href={PERSONAL_INFO.github}

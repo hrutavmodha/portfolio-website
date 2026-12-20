@@ -39,24 +39,24 @@ export interface NavLink {
   name: string;
   href: string;
   hoverColor: string;
+  activeColor: string;
   dotColor: string;
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { name: "Projects", href: "#projects", hoverColor: "hover:text-amber-300", dotColor: "bg-amber-400" },
-  { name: "Open Source", href: "#open-source", hoverColor: "hover:text-emerald-300", dotColor: "bg-emerald-400" },
-  { name: "Focus Areas", href: "#focus", hoverColor: "hover:text-purple-300", dotColor: "bg-purple-400" },
-  { name: "Contact", href: "#contact", hoverColor: "hover:text-sky-300", dotColor: "bg-sky-400" },
+  { name: "Projects", href: "#projects", hoverColor: "hover:text-amber-300", activeColor: "text-amber-300", dotColor: "bg-amber-400" },
+  { name: "Open Source", href: "#open-source", hoverColor: "hover:text-emerald-300", activeColor: "text-emerald-300", dotColor: "bg-emerald-400" },
+  { name: "Focus Areas", href: "#focus", hoverColor: "hover:text-purple-300", activeColor: "text-purple-300", dotColor: "bg-purple-400" },
+  { name: "Contact", href: "#contact", hoverColor: "hover:text-sky-300", activeColor: "text-sky-300", dotColor: "bg-sky-400" },
 ];
 
 export const PERSONAL_INFO = {
   name: "Hrutav Modha",
   handle: "hrutavmodha",
   avatarUrl: "/assets/avatar.jpg",
-  title: "Software Developer",
+  title: "Final-Year Diploma Student",
   email: "modhahrutav@gmail.com",
   github: "https://github.com/hrutavmodha",
-  bio: "Developer exploring compilers, virtual machines, web runtimes, and full-stack platforms. Creator of DriftJS and Smex Store.",
 };
 
 export const PROJECTS: Project[] = [
@@ -195,11 +195,10 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
     title: "Web Development",
     accent: "purple",
     items: [
-      "React, Next.js, TypeScript, and Tailwind CSS interfaces",
-      "REST APIs with Node.js, Express, FastAPI, and Laravel",
-      "Relational & document databases (PostgreSQL, MySQL, MongoDB)",
-      "Authentication, JWT, and role-based access control (RBAC)",
-      "Containerized full-stack workflows with Docker Compose",
+      "Full-stack web apps with Next.js App Router, React, and TypeScript",
+      "Responsive UI engineering and design systems with Tailwind CSS",
+      "Client state, data fetching, and interactive frontend workflows",
+      "Accessibility, semantic HTML, SEO metadata, and web security headers",
     ],
   },
   {

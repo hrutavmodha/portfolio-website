@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import MobileNav from "@/components/MobileNav";
+import DesktopNav from "@/components/DesktopNav";
 import { NAV_LINKS, PERSONAL_INFO } from "@/data/projects";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#24426f] bg-[#12233f]">
+    <header className="sticky top-0 z-40 w-full border-b border-[#2a2a2a] bg-[#111111]">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 h-16">
         <Link
           href="/"
@@ -16,18 +17,7 @@ export default function Navbar() {
           {PERSONAL_INFO.name}
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`text-sm font-medium text-slate-300 ${link.hoverColor} transition-colors duration-150`}
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
+        <DesktopNav links={NAV_LINKS} />
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-4">

@@ -4,7 +4,7 @@ import { DOMAIN_THEMES } from "@/lib/styles";
 
 export default function FocusSection() {
   return (
-    <section id="focus" className="py-20 border-b border-[#24426f]">
+    <section id="focus" className="py-20 border-b border-[#1f1f1f]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-10">
           <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
@@ -22,7 +22,7 @@ export default function FocusSection() {
             return (
               <div
                 key={domain.title}
-                className={`group space-y-3 rounded-2xl border border-[#284c7e] bg-[#182e50] p-6 shadow-md shadow-[#0c192d]/50 border-l-4 ${theme.border} transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#1f3b66] ${theme.cardHover}`}
+                className={`group space-y-3 rounded-2xl border border-[#2e2e2e] bg-[#121212] p-6 shadow-md shadow-black/50 border-l-4 ${theme.border} transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#1c1c1c] ${theme.cardHover}`}
               >
                 <h3 className={`text-base font-semibold font-mono ${theme.title}`}>
                   {domain.title}
