@@ -49,11 +49,12 @@ test("Official JS Framework Benchmark uses emerald accent", () => {
   assert.equal(benchmark.accent, "emerald");
 });
 
-test("nav links point to unique section fragment identifiers", () => {
+test("nav links point to unique section anchors or internal routes", () => {
   const hrefs = NAV_LINKS.map((link) => link.href);
   assert.equal(new Set(hrefs).size, hrefs.length);
   for (const href of hrefs) {
-    assert.match(href, /^#[a-z-]+$/);
+    assert.match(href, /^(?:\/#[a-z-]+|\/[a-z-]+)$/);
   }
-  assert.ok(hrefs.includes("#contact"));
+  assert.ok(hrefs.includes("/blog"));
+  assert.ok(hrefs.includes("/#contact"));
 });

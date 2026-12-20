@@ -44,10 +44,11 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { name: "Projects", href: "#projects", hoverColor: "hover:text-amber-300", activeColor: "text-amber-300", dotColor: "bg-amber-400" },
-  { name: "Open Source", href: "#open-source", hoverColor: "hover:text-emerald-300", activeColor: "text-emerald-300", dotColor: "bg-emerald-400" },
-  { name: "Focus Areas", href: "#focus", hoverColor: "hover:text-purple-300", activeColor: "text-purple-300", dotColor: "bg-purple-400" },
-  { name: "Contact", href: "#contact", hoverColor: "hover:text-sky-300", activeColor: "text-sky-300", dotColor: "bg-sky-400" },
+  { name: "Projects", href: "/#projects", hoverColor: "hover:text-amber-300", activeColor: "text-amber-300", dotColor: "bg-amber-400" },
+  { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-emerald-300", activeColor: "text-emerald-300", dotColor: "bg-emerald-400" },
+  { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-purple-300", activeColor: "text-purple-300", dotColor: "bg-purple-400" },
+  { name: "Contact", href: "/#contact", hoverColor: "hover:text-sky-300", activeColor: "text-sky-300", dotColor: "bg-sky-400" },
+  { name: "Blog", href: "/blog", hoverColor: "hover:text-rose-300", activeColor: "text-rose-300", dotColor: "bg-rose-400" },
 ];
 
 export const PERSONAL_INFO = {

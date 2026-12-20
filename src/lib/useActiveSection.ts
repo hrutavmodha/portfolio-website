@@ -1,18 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { NavLink } from "@/data/projects";
 
 const HEADER_OFFSET_PX = 120;
 const BOTTOM_THRESHOLD_PX = 4;
 
+function extractHomeSectionId(href: string): string | null {
+  if (href.startsWith("/#")) {
+    return href.slice(2);
+  }
+  if (href.startsWith("#")) {
+    return href.slice(1);
+  }
+  return null;
+}
+
 export function useActiveSection(links: NavLink[]): string {
-  const [activeHref, setActiveHref] = useState("");
+  const pathname = usePathname();
+  const [homeActiveHref, setHomeActiveHref] = useState("");
 
   useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+
     const sections = links
       .map((link) => {
-        const id = link.href.slice(1);
+        const id = extractHomeSectionId(link.href);
+        if (!id) {
+          return null;
+        }
         const element = document.getElementById(id);
         return element ? { href: link.href, element } : null;
       })
@@ -31,7 +50,7 @@ export function useActiveSection(links: NavLink[]): string {
         document.documentElement.scrollHeight - BOTTOM_THRESHOLD_PX;
 
       if (atBottom) {
-        setActiveHref(sections[sections.length - 1].href);
+        setHomeActiveHref(sections[sections.length - 1].href);
         return;
       }
 
@@ -41,7 +60,7 @@ export function useActiveSection(links: NavLink[]): string {
           current = section.href;
         }
       }
-      setActiveHref(current);
+      setHomeActiveHref(current);
     };
 
     const scheduleUpdate = () => {
@@ -61,7 +80,16 @@ export function useActiveSection(links: NavLink[]): string {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, [links]);
+  }, [links, pathname]);
 
-  return activeHref;
+  if (pathname !== "/") {
+    const matchedRoute = links.find(
+      (link) =>
+        !extractHomeSectionId(link.href) &&
+        (pathname === link.href || pathname.startsWith(`${link.href}/`))
+    );
+    return matchedRoute?.href ?? "";
+  }
+
+  return homeActiveHref;
 }

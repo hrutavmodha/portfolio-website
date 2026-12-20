@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { NavLink } from "@/data/projects";
 import { useActiveSection } from "@/lib/useActiveSection";
 
@@ -64,8 +65,12 @@ export default function DesktopNav({ links }: DesktopNavProps) {
     >
       {links.map((link) => {
         const isActive = activeHref === link.href;
+        const className = `relative py-1 text-sm font-medium transition-colors duration-500 ease-out motion-reduce:transition-none ${
+          isActive ? link.activeColor : `text-slate-300 ${link.hoverColor}`
+        }`;
+
         return (
-          <a
+          <Link
             key={link.name}
             ref={(node) => {
               if (node) {
@@ -76,12 +81,10 @@ export default function DesktopNav({ links }: DesktopNavProps) {
             }}
             href={link.href}
             aria-current={isActive ? "location" : undefined}
-            className={`relative py-1 text-sm font-medium transition-colors duration-500 ease-out motion-reduce:transition-none ${
-              isActive ? link.activeColor : `text-slate-300 ${link.hoverColor}`
-            }`}
+            className={className}
           >
             {link.name}
-          </a>
+          </Link>
         );
       })}
 

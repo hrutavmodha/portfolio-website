@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import OpenSourceSection from "@/components/OpenSourceSection";
 import FocusSection from "@/components/FocusSection";
+import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -16,6 +17,7 @@ export default function Home() {
         <ProjectsSection />
         <OpenSourceSection />
         <FocusSection />
+        <BlogSection />
         <ContactSection />
       </main>
       <Footer />

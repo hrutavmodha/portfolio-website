@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X, ArrowUpRight, ChevronRight } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import type { NavLink } from "@/data/projects";
@@ -159,7 +160,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
             {links.map((link) => {
               const isActive = activeHref === link.href;
               return (
-                <a
+                <Link
                   key={link.name}
                   ref={(node) => {
                     if (node) {
@@ -182,7 +183,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
                     <span>{link.name}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                </a>
+                </Link>
               );
             })}
           </nav>
