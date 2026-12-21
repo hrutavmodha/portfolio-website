@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-*Quick note: I added the blog section to this portfolio much later. The story in this post is from around April to July 2026, before DriftJS was even a concrete design in my head.*
+> **Quick Note:** I added the blog section to this portfolio much later. The story in this post is from around April to July 2026, before DriftJS was even a concrete design in my head.
 
 ## The benchmark that sent me down the wrong path
 
