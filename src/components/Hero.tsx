@@ -1,29 +1,34 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { PERSONAL_INFO } from "@/data/projects";
 
 export default function Hero() {
   return (
-    <section className="py-16 sm:py-24 border-b border-[#1f1f1f]">
+    <section className="py-16 sm:py-24 border-b border-[#1D2633]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-8 sm:gap-12">
           <div className="max-w-2xl space-y-6">
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F3F7FB]">
                 {PERSONAL_INFO.name}
               </h1>
-              <p className="text-base sm:text-lg text-amber-300 font-mono font-medium">
+              <p className="text-base sm:text-lg text-[#F2C46D] font-mono font-medium">
                 {PERSONAL_INFO.title}
               </p>
             </div>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-              I am a <strong className="font-semibold text-white">Final-Year Diploma Student</strong> from{" "}
-              <strong className="font-semibold text-white">India</strong> interested in compilers, web runtimes, and backend systems.
+            <p className="text-base sm:text-lg text-[#D7E1EA] leading-relaxed">
+              I am a <strong className="font-semibold text-[#F3F7FB]">Final-Year Diploma Student</strong> from{" "}
+              <strong className="font-semibold text-[#F3F7FB]">India</strong> interested in compilers, web runtimes, and backend systems.
               I enjoy building software from first principles to understand how things work under the hood,
               focusing on performance, clean architecture, and reliable full-stack engineering.
+            </p>
+
+            <p className="inline-flex items-center gap-2 text-sm font-mono text-[#9AA7B5]">
+              <MapPin className="h-4 w-4 text-[#5FE3D2]" aria-hidden="true" />
+              <span>India</span>
             </p>
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">
@@ -31,19 +36,20 @@ export default function Hero() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sky-300 hover:text-sky-200 font-medium transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 text-[#7DD3FC] hover:text-[#BFEFFF] font-medium transition-all duration-200 hover:-translate-y-0.5"
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
               </a>
 
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-medium transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 text-[#5FE3D2] hover:text-[#B7FFF5] font-medium transition-all duration-200 hover:-translate-y-0.5"
               >
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>{PERSONAL_INFO.email}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#3DD6C3]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -56,7 +62,7 @@ export default function Hero() {
                 width={240}
                 height={240}
                 preload
-                className="w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full object-cover border-2 border-[#262626] shadow-2xl ring-4 ring-[#171717] transition-all duration-300 group-hover:border-amber-400 group-hover:ring-amber-400/40 group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(245,158,11,0.35)]"
+                className="w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full object-cover border-2 border-[#223042] shadow-2xl ring-4 ring-[#171717] transition-all duration-300 group-hover:border-[#F2C46D] group-hover:ring-[#F2C46D]/40 group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(242,196,109,0.28)]"
               />
             </div>
           </div>

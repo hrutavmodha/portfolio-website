@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Copy, Check, AlertCircle } from "lucide-react";
+import { ArrowUpRight, Copy, Check, AlertCircle, Mail } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { PERSONAL_INFO } from "@/data/projects";
 import { copyTextToClipboard } from "@/lib/clipboard";
@@ -37,35 +37,36 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-20">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="max-w-xl space-y-5 rounded-2xl border border-[#2e2e2e] bg-[#121212] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-sky-400 hover:bg-[#1c1c1c] shadow-md shadow-black/50 hover:shadow-[0_14px_35px_-4px_rgba(56,189,248,0.22)] hover:-translate-y-1">
-          <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+        <div className="max-w-xl space-y-5 rounded-2xl border border-[#263041] bg-[#141A22] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#3DD6C3] hover:bg-[#1A222D] shadow-md shadow-black/30 hover:shadow-[0_14px_35px_-4px_rgba(61,214,195,0.18)] hover:-translate-y-1">
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7DD3FC]" aria-hidden="true"></span>
             <span>Contact</span>
           </h2>
-          <p className="text-sm text-slate-200 leading-relaxed">
+          <p className="text-sm text-[#D7E1EA] leading-relaxed">
             Interested in chatting about compilers, web runtimes, projects, or work opportunities?
             Feel free to reach out directly.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 text-sm font-mono">
             <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-[#5FE3D2]" aria-hidden="true" />
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="text-sky-300 hover:text-sky-200 font-semibold underline underline-offset-4 decoration-sky-400/50 hover:decoration-sky-200 transition-colors"
+                className="text-[#7DD3FC] hover:text-[#BFEFFF] font-semibold underline underline-offset-4 decoration-[#3DD6C3]/50 hover:decoration-[#B7FFF5] transition-colors"
               >
                 {PERSONAL_INFO.email}
               </a>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-slate-300 hover:text-white transition-all duration-200 p-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] hover:border-sky-400 active:scale-95 cursor-pointer shadow-xs"
+                className="text-[#C2CEDA] hover:text-[#F3F7FB] transition-all duration-200 p-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] hover:border-[#3DD6C3] active:scale-95 cursor-pointer shadow-xs"
                 title={copyStatus === "error" ? "Could not copy email address" : "Copy email address"}
                 aria-label="Copy email address"
               >
                 {copyStatus === "copied" ? (
-                  <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-[#3DD6C3]" aria-hidden="true" />
                 ) : copyStatus === "error" ? (
-                  <AlertCircle className="h-4 w-4 text-rose-400" aria-hidden="true" />
+                  <AlertCircle className="h-4 w-4 text-[#3DD6C3]" aria-hidden="true" />
                 ) : (
                   <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
@@ -79,17 +80,17 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <span className="hidden sm:inline text-[#2e2e2e]" aria-hidden="true">|</span>
+            <span className="hidden sm:inline text-[#344253]" aria-hidden="true">|</span>
 
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-purple-300 hover:text-purple-200 font-medium transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 text-[#9AB5FF] hover:text-[#D2DEFF] font-medium transition-all duration-200 hover:-translate-y-0.5"
             >
               <GithubIcon className="h-4 w-4" />
               <span>github.com/{PERSONAL_INFO.handle}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#8AA9FF]" aria-hidden="true" />
             </a>
           </div>
         </div>

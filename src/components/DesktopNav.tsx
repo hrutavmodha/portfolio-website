@@ -19,7 +19,7 @@ interface IndicatorState {
 const INITIAL_INDICATOR: IndicatorState = {
   left: 0,
   width: 0,
-  colorClass: "bg-amber-400",
+  colorClass: "bg-[#3DD6C3]",
   visible: false,
 };
 
@@ -66,7 +66,7 @@ export default function DesktopNav({ links }: DesktopNavProps) {
       {links.map((link) => {
         const isActive = activeHref === link.href;
         const className = `relative py-1 text-sm font-medium transition-colors duration-500 ease-out motion-reduce:transition-none ${
-          isActive ? link.activeColor : `text-slate-300 ${link.hoverColor}`
+          isActive ? link.activeColor : `text-[#C2CEDA] ${link.hoverColor}`
         }`;
 
         return (

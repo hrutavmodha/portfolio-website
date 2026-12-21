@@ -33,6 +33,7 @@ export interface TechnicalDomain {
   title: string;
   items: string[];
   accent: DomainAccent;
+  icon: "cpu" | "globe" | "layout" | "server";
 }
 
 export interface NavLink {
@@ -44,17 +45,17 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { name: "Projects", href: "/#projects", hoverColor: "hover:text-amber-300", activeColor: "text-amber-300", dotColor: "bg-amber-400" },
-  { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-emerald-300", activeColor: "text-emerald-300", dotColor: "bg-emerald-400" },
-  { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-purple-300", activeColor: "text-purple-300", dotColor: "bg-purple-400" },
-  { name: "Contact", href: "/#contact", hoverColor: "hover:text-sky-300", activeColor: "text-sky-300", dotColor: "bg-sky-400" },
-  { name: "Blog", href: "/blog", hoverColor: "hover:text-rose-300", activeColor: "text-rose-300", dotColor: "bg-rose-400" },
+  { name: "Projects", href: "/#projects", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
+  { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
+  { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
+  { name: "Blog", href: "/#blog", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
+  { name: "Contact", href: "/#contact", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
 ];
 
 export const PERSONAL_INFO = {
   name: "Hrutav Modha",
   handle: "hrutavmodha",
-  avatarUrl: "/assets/avatar.jpg",
+  avatarUrl: "/avatar.jpg",
   title: "Final-Year Diploma Student",
   email: "modhahrutav@gmail.com",
   github: "https://github.com/hrutavmodha",
@@ -78,7 +79,7 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/driftjs-org/driftjs",
     docsUrl: "https://github.com/driftjs-org/driftjs#readme",
     npmUrl: "https://www.npmjs.com/package/create-drift",
-    logoUrl: "/assets/driftjs-logo.png",
+    logoUrl: "/driftjs-logo.png",
     accent: "amber",
     featuredGlow: true,
   },
@@ -132,7 +133,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "Redis", "Drizzle ORM", "WebSockets", "S3 / MinIO"],
     liveUrl: "https://smexofficial.in/",
-    logoUrl: "/assets/smex-store-logo.png",
+    logoUrl: "/smex-store-logo.png",
     logoWidth: 84,
     logoHeight: 44,
     accent: "purple",
@@ -174,6 +175,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   {
     title: "Web Runtime Architecture",
     accent: "sky",
+    icon: "globe",
     items: [
       "Keyed LIS (Longest Increasing Subsequence) DOM reconciliation",
       "Comment-anchored reactive subtrees (<!--if-->, <!--for-->)",
@@ -184,6 +186,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   {
     title: "Compilers & Virtual Machines",
     accent: "amber",
+    icon: "cpu",
     items: [
       "Register-based virtual machines & bytecode ISAs",
       "AOT compiler pipelines & constant pool generation",
@@ -195,6 +198,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   {
     title: "Web Development",
     accent: "purple",
+    icon: "layout",
     items: [
       "Full-stack web apps with Next.js App Router, React, and TypeScript",
       "Responsive UI engineering and design systems with Tailwind CSS",
@@ -205,6 +209,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   {
     title: "Backend Systems & Architecture",
     accent: "emerald",
+    icon: "server",
     items: [
       "RESTful API design and real-time WebSocket communication",
       "Relational data modeling, transactions, and ORMs (PostgreSQL, Drizzle)",

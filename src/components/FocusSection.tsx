@@ -1,17 +1,25 @@
 import React from "react";
+import { Cpu, Globe, Layout, Server } from "lucide-react";
 import { TECHNICAL_DOMAINS } from "@/data/projects";
 import { DOMAIN_THEMES } from "@/lib/styles";
 
+const DOMAIN_ICONS = {
+  cpu: Cpu,
+  globe: Globe,
+  layout: Layout,
+  server: Server,
+} as const;
+
 export default function FocusSection() {
   return (
-    <section id="focus" className="py-20 border-b border-[#1f1f1f]">
+    <section id="focus" className="py-20 border-b border-[#1D2633]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-10">
-          <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-purple-400" aria-hidden="true"></span>
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#8AA9FF]" aria-hidden="true"></span>
             <span>Areas of Focus</span>
           </h2>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-[#C2CEDA]">
             Technical domains, systems concepts, and tooling ecosystems I work with.
           </p>
         </div>
@@ -22,12 +30,16 @@ export default function FocusSection() {
             return (
               <div
                 key={domain.title}
-                className={`group space-y-3 rounded-2xl border border-[#2e2e2e] bg-[#121212] p-6 shadow-md shadow-black/50 border-l-4 ${theme.border} transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#1c1c1c] ${theme.cardHover}`}
+                className={`group space-y-3 rounded-2xl border border-[#263041] bg-[#141A22] p-6 shadow-md shadow-black/30 border-l-4 ${theme.border} transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#1A222D] ${theme.cardHover}`}
               >
-                <h3 className={`text-base font-semibold font-mono ${theme.title}`}>
-                  {domain.title}
+                <h3 className={`text-base font-semibold font-mono flex items-center gap-2 ${theme.title}`}>
+                  {(() => {
+                    const Icon = DOMAIN_ICONS[domain.icon];
+                    return <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />;
+                  })()}
+                  <span>{domain.title}</span>
                 </h3>
-                <ul className={`space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-4 ${theme.marker}`}>
+                <ul className={`space-y-1.5 text-xs sm:text-sm text-[#D7E1EA] list-disc pl-4 ${theme.marker}`}>
                   {domain.items.map((item) => (
                     <li key={item} className="leading-relaxed">
                       {item}

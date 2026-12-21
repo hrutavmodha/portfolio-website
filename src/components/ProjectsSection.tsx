@@ -1,20 +1,20 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BookOpen, Globe, Package } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { PROJECTS } from "@/data/projects";
 import { PROJECT_THEMES, getTechBadgeClass } from "@/lib/styles";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-20 border-b border-[#1f1f1f]">
+    <section id="projects" className="py-20 border-b border-[#1D2633]">
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-12">
-          <h2 className="text-xl font-bold tracking-tight text-white font-mono flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F2C46D]" aria-hidden="true"></span>
             <span>Top Projects</span>
           </h2>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-[#C2CEDA]">
             Selected engineering work across bytecode virtual machines, full-stack platforms, deterministic modeling, and systems isolation.
           </p>
         </div>
@@ -26,7 +26,7 @@ export default function ProjectsSection() {
               <article
                 key={project.id}
                 id={project.id}
-                className={`group relative overflow-hidden space-y-6 rounded-2xl border border-[#2e2e2e] border-l-4 ${theme.borderAccent} bg-[#121212] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1c1c1c] shadow-md shadow-black/50 ${theme.cardHover}`}
+                className={`group relative overflow-hidden space-y-6 rounded-2xl border border-[#263041] border-l-4 ${theme.borderAccent} bg-[#141A22] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1A222D] shadow-md shadow-black/30 ${theme.cardHover}`}
               >
                 {project.featuredGlow && (
                   <div
@@ -34,7 +34,7 @@ export default function ProjectsSection() {
                   />
                 )}
 
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#2e2e2e] pb-5">
+                <div className="relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#263041] pb-5">
                   <div className="flex items-start gap-4">
                     {project.logoUrl && (
                       <Image
@@ -42,14 +42,14 @@ export default function ProjectsSection() {
                         alt={`${project.title} logo`}
                         width={project.logoWidth ?? 44}
                         height={project.logoHeight ?? 44}
-                        className="h-11 w-auto max-w-[88px] rounded-lg object-contain bg-[#0a0a0a] p-1.5 border border-[#2e2e2e] shrink-0 mt-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
+                        className="h-11 w-auto max-w-[88px] rounded-lg object-contain bg-[#0F151C] p-1.5 border border-[#263041] shrink-0 mt-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
                       />
                     )}
                     <div>
                       <h3 className={`text-xl font-bold tracking-tight transition-colors duration-200 ${theme.titleColor}`}>
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 font-mono mt-1">
+                      <p className="text-xs sm:text-sm text-[#C2CEDA] font-mono mt-1">
                         {project.tagline}
                       </p>
                     </div>
@@ -61,10 +61,11 @@ export default function ProjectsSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/40 hover:bg-emerald-900/50 text-emerald-300 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-[0_4px_12px_rgba(16,185,129,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 hover:bg-[#3DD6C3]/16 text-[#5FE3D2] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
                       >
+                        <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Live Site</span>
-                        <ArrowUpRight className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#3DD6C3]" aria-hidden="true" />
                       </a>
                     )}
 
@@ -73,11 +74,11 @@ export default function ProjectsSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
                       >
                         <GithubIcon className="h-3.5 w-3.5" />
                         <span>Source</span>
-                        <ArrowUpRight className="h-3 w-3 text-sky-400" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#7DD3FC]" aria-hidden="true" />
                       </a>
                     )}
 
@@ -86,10 +87,11 @@ export default function ProjectsSection() {
                         href={project.docsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#383838] bg-[#0a0a0a] hover:bg-[#222222] text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-[0_4px_12px_rgba(56,189,248,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
                       >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Readme</span>
-                        <ArrowUpRight className="h-3 w-3 text-sky-400" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#7DD3FC]" aria-hidden="true" />
                       </a>
                     )}
 
@@ -98,20 +100,21 @@ export default function ProjectsSection() {
                         href={project.npmUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/40 bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-[0_4px_12px_rgba(244,63,94,0.25)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 hover:bg-[#3DD6C3]/16 text-[#5FE3D2] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.2)] active:scale-95 shadow-xs font-medium"
                       >
+                        <Package className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>npm</span>
-                        <ArrowUpRight className="h-3 w-3 text-rose-400" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#3DD6C3]" aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
 
-                <p className="relative z-10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="relative z-10 text-sm sm:text-base text-[#D7E1EA] leading-relaxed">
                   {project.description}
                 </p>
 
-                <ul className={`relative z-10 space-y-2 text-xs sm:text-sm text-slate-200 pl-4 list-disc ${theme.bulletColor}`}>
+                <ul className={`relative z-10 space-y-2 text-xs sm:text-sm text-[#D7E1EA] pl-4 list-disc ${theme.bulletColor}`}>
                   {project.points.map((pt) => (
                     <li key={pt} className="leading-relaxed">
                       {pt}

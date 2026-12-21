@@ -26,11 +26,12 @@ pnpm test       # Run automated unit tests (Node built-in test runner)
 ## Project Structure
 
 ```text
-public/assets/       Avatar and project logos (optimized via next/image)
+public/              Static assets (avatar and project logos)
+content/             Markdown blog posts
 src/
-  app/               Root layout, metadata, global styles, and home page
+  app/               Root layout, metadata, global styles, pages (home + blog)
   components/        Section components, Navbar, MobileNav, Footer, icons
   data/              Typed portfolio content (src/data/projects.ts)
-  lib/               Shared style maps and clipboard utility
+  lib/               Shared utilities (blog, styles, clipboard, hooks)
 tests/               Unit tests executed via `node --test`
 ```

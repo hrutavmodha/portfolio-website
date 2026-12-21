@@ -15,7 +15,7 @@ import {
   parseFrontmatter,
 } from "@/lib/blog-utils";
 
-const BLOG_CONTENT_DIR = path.resolve(process.cwd(), "content", "blog");
+const BLOG_CONTENT_DIR = path.resolve(process.cwd(), "content");
 
 export interface BlogPost extends BlogPostMeta {
   contentHtml: string;

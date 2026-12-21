@@ -54,13 +54,15 @@ export function formatBlogDate(isoDate: string): string {
   return BLOG_DATE_FORMATTER.format(new Date(`${isoDate}T00:00:00Z`));
 }
 
+import readingTime from "reading-time";
+
 export function estimateReadingTime(markdownContent: string): number {
   const trimmed = markdownContent.trim();
   if (!trimmed) {
     return 1;
   }
-  const words = trimmed.split(/\s+/).length;
-  return Math.max(1, Math.ceil(words / 200));
+
+  return Math.max(1, Math.ceil(readingTime(trimmed).minutes));
 }
 
 function normalizeDateField(value: unknown, fieldName: string, slug: string): string {

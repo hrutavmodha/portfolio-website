@@ -55,6 +55,6 @@ test("nav links point to unique section anchors or internal routes", () => {
   for (const href of hrefs) {
     assert.match(href, /^(?:\/#[a-z-]+|\/[a-z-]+)$/);
   }
-  assert.ok(hrefs.includes("/blog"));
+  assert.ok(hrefs.includes("/#blog"));
   assert.ok(hrefs.includes("/#contact"));
 });

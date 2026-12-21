@@ -42,7 +42,7 @@ const siteUrl = resolveSiteUrl();
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000",
+  themeColor: "#0B0F14",
 };
 
 export const metadata: Metadata = {
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       ? {
           images: [
             {
-              url: "/assets/avatar.jpg",
+              url: "/avatar.jpg",
               width: 400,
               height: 400,
               alt: "Hrutav Modha",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description:
       "Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.",
-    ...(siteUrl ? { images: ["/assets/avatar.jpg"] } : {}),
+    ...(siteUrl ? { images: ["/avatar.jpg"] } : {}),
   },
 };
 
@@ -99,7 +99,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#000000] text-[#f8fafc] flex flex-col font-sans selection:bg-amber-400/30 selection:text-amber-200">
+      <body className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans selection:bg-[#3DD6C3]/30 selection:text-[#D7FFF9]">
         {children}
       </body>
     </html>

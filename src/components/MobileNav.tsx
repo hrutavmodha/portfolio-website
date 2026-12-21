@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import type { NavLink } from "@/data/projects";
 import { useActiveSection } from "@/lib/useActiveSection";
@@ -23,7 +23,7 @@ interface ActiveBarState {
 const INITIAL_ACTIVE_BAR: ActiveBarState = {
   top: 0,
   height: 0,
-  colorClass: "bg-amber-400",
+  colorClass: "bg-[#3DD6C3]",
   visible: false,
 };
 
@@ -102,9 +102,9 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
         aria-label="Open navigation menu"
         aria-expanded={isOpen}
         aria-controls="mobile-nav-drawer"
-        className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 rounded-xl text-slate-200 hover:text-white hover:bg-[#1f1f1f] active:scale-90 transition-all cursor-pointer select-none"
+        className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 rounded-xl text-[#D7E1EA] hover:text-[#F3F7FB] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer select-none"
       >
-        <Menu className="h-6 w-6 text-slate-200 block" aria-hidden="true" />
+        <Menu className="h-6 w-6 text-[#D7E1EA] block" aria-hidden="true" />
       </button>
 
       {/* Backdrop */}
@@ -127,18 +127,18 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
         style={{
           transform: isOpen ? "translate3d(0, 0, 0)" : "translate3d(100%, 0, 0)",
         }}
-        className={`md:hidden fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] flex flex-col bg-[#000000] border-l border-[#2a2a2a] shadow-2xl shadow-black/80 will-change-transform transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`md:hidden fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] flex flex-col bg-[#0B0F14] border-l border-[#263041] shadow-2xl shadow-black/60 will-change-transform transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen ? "visible" : "invisible pointer-events-none"
         }`}
       >
-        <div className="h-16 px-6 bg-[#111111] border-b border-[#2a2a2a] flex items-center justify-between shrink-0">
-          <span className="font-mono text-sm font-bold text-white">Menu</span>
+        <div className="h-16 px-6 bg-[#101720] border-b border-[#263041] flex items-center justify-between shrink-0">
+          <span className="font-mono text-sm font-bold text-[#F3F7FB]">Menu</span>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close navigation menu"
-            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-amber-300 hover:bg-[#1f1f1f] active:scale-90 transition-all cursor-pointer"
+            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-[#5FE3D2] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -172,42 +172,43 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center justify-between py-3.5 px-4 rounded-xl text-base font-semibold hover:bg-[#121212] active:bg-[#1c1c1c] transition-[color,background-color,border-color] duration-500 ease-out motion-reduce:transition-none border ${
+                  className={`flex items-center justify-between py-3.5 px-4 rounded-xl text-base font-semibold hover:bg-[#141A22] active:bg-[#1A222D] transition-[color,background-color,border-color] duration-500 ease-out motion-reduce:transition-none border ${
                     isActive
-                      ? `${link.activeColor} bg-[#121212] border-[#383838]`
-                      : "text-slate-200 hover:text-white border-[#2e2e2e]"
+                      ? `${link.activeColor} bg-[#141A22] border-[#344253]`
+                      : "text-[#D7E1EA] hover:text-[#F3F7FB] border-[#263041]"
                   }`}
                 >
                   <span className="flex items-center gap-3">
                     <span className={`h-2.5 w-2.5 rounded-full ${link.dotColor}`} aria-hidden="true" />
                     <span>{link.name}</span>
                   </span>
-                  <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4 text-[#9AA7B5]" aria-hidden="true" />
                 </Link>
               );
             })}
           </nav>
 
-          <div className="pt-4 border-t border-[#1f1f1f] flex items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#1D2633] flex items-center justify-between gap-3">
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#2e2e2e] bg-[#121212] text-sm font-medium text-slate-200 hover:text-white active:scale-95 transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#263041] bg-[#141A22] text-sm font-medium text-[#D7E1EA] hover:text-[#F3F7FB] active:scale-95 transition-all"
             >
               <GithubIcon className="h-4 w-4" />
               <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#5FE3D2]" aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${email}`}
               onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-amber-400/50 bg-amber-400/10 text-sm font-mono font-medium text-amber-300 hover:bg-amber-400/20 active:scale-95 transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 text-sm font-mono font-medium text-[#5FE3D2] hover:bg-[#3DD6C3]/16 hover:border-[#3DD6C3] active:scale-95 transition-all"
             >
+              <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Email Me</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#3DD6C3]" aria-hidden="true" />
             </a>
           </div>
         </div>
