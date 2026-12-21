@@ -8,14 +8,14 @@ tags:
   - compilers
   - virtual-machines
   - reactivity
-draft: false
+draft: true
 ---
 
-*Quick note: I added the blog section to this portfolio much later. The story in this post is from around April–July 2026, before DriftJS was even a concrete design in my head.*
+*Quick note: I added the blog section to this portfolio much later. The story in this post is from around April to July 2026, before DriftJS was even a concrete design in my head.*
 
 ## The benchmark that sent me down the wrong path
 
-The first spark came from looking at the [`js-framework-benchmark`](https://github.com/krausest/js-framework-benchmark) results. In the keyed benchmark, Ember stood out to me because its overall performance was poor — even worse than React.
+The first spark came from looking at the [`js-framework-benchmark`](https://github.com/krausest/js-framework-benchmark) results. In the keyed benchmark, Ember stood out to me because its overall performance was poor, even worse than React.
 
 At the time, I had recently read *Crafting Interpreters* and was deep in the “how programming languages work” mindset. So I made a confident-sounding assumption: maybe Ember was slow because of a stack-VM-style architecture.
 
@@ -47,13 +47,13 @@ That investigation changed how I thought about VM architecture in a JavaScript f
 
 In practice, the difference between a stack VM and a register VM in this setting is much smaller than I first imagined. JavaScript is already an interpreted/JIT-compiled language, and in both designs you end up representing execution state with plain JavaScript data structures (arrays/objects) anyway. One design might use an array as a stack; another uses arrays as registers/bytecode storage.
 
-But the bigger cost center is usually not that dispatch shape — it’s the work around UI updates:
+But the bigger cost center is usually not that dispatch shape. It’s the work around UI updates:
 
 - tracking dependencies/reactivity,
 - deciding what actually changed,
 - and touching the DOM.
 
-So the “register VM vs stack VM” difference didn’t disappear in theory, but for this kind of system it became close enough to *not be the thing to optimize first*.
+So the “register VM vs stack VM” difference did not disappear in theory, but for this kind of system it became close enough to *not be the thing to optimize first*.
 
 ## The idea DriftJS kept
 
@@ -99,4 +99,4 @@ I started with a benchmark observation, explained it with the wrong mental model
 - reactivity/update strategy often matters more than VM aesthetics,
 - and compile-time knowledge can remove avoidable runtime work.
 
-That correction is a big part of how I started thinking about DriftJS — not as “a framework with a register VM because register VMs are cool,” but as an experiment in moving more UI update decisions to compile time.
+That correction changed how I thought about DriftJS. I still kept the register VM direction, but the reason shifted. DriftJS became an experiment in moving more UI update decisions to compile time.

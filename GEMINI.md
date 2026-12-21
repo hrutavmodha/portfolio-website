@@ -19,7 +19,7 @@ This file governs how blog content for this portfolio is planned, drafted, and e
 
 Every blog post must track when it was actually written:
 
-- Store posts under `content/blog/<slug>.md` (plain Markdown with YAML frontmatter).
+- Store posts under `content/<slug>.md` (plain Markdown with YAML frontmatter).
 - Required frontmatter fields:
   - `title`: Plain, specific title describing what the post is actually about.
   - `date`: Actual written date in `YYYY-MM-DD` format (ISO 8601, e.g., `2026-12-20`). **Never invent, guess, backdate, or silently overwrite `date`.**
