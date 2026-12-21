@@ -19,6 +19,8 @@ pnpm lint       # Run ESLint
 pnpm test       # Run automated unit tests (Node built-in test runner)
 ```
 
+Posts with `draft: true` are visible in `pnpm dev` so you can preview them locally. They are excluded from `pnpm build` and `pnpm start`, so unfinished posts never ship live.
+
 ## Environment Variables
 
 - `NEXT_PUBLIC_SITE_URL` *(optional)*: Canonical deployed origin (e.g. `https://example.com`). Used for `metadataBase`, `openGraph.url`, and social preview image URLs. Falls back automatically to `VERCEL_PROJECT_PRODUCTION_URL` or `VERCEL_URL` on Vercel.

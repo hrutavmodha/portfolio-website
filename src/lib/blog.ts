@@ -13,6 +13,7 @@ import {
   estimateReadingTime,
   isValidSlug,
   parseFrontmatter,
+  shouldIncludePost,
 } from "@/lib/blog-utils";
 
 const BLOG_CONTENT_DIR = path.resolve(process.cwd(), "content");
@@ -95,7 +96,7 @@ export function getPublishedPosts(): BlogPostMeta[] {
       continue;
     }
 
-    if (parsed.meta.draft) {
+    if (!shouldIncludePost(parsed.meta)) {
       continue;
     }
 
@@ -107,7 +108,7 @@ export function getPublishedPosts(): BlogPostMeta[] {
 
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPost | null> {
   const parsed = readPostSource(slug);
-  if (!parsed || parsed.meta.draft) {
+  if (!parsed || !shouldIncludePost(parsed.meta)) {
     return null;
   }
 

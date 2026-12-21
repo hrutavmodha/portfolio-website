@@ -30,6 +30,7 @@ Every blog post must track when it was actually written:
   - `draft`: `true` while still in progress so unfinished posts never ship live.
 - **Always display the written date** clearly in `Month Date, Year` format (e.g., `December 20, 2026`) via `Intl.DateTimeFormat` on both the `/blog` listing and the post page (and show `Updated` only when `updated` differs from `date`).
 - **Storage vs display:** Store ISO `YYYY-MM-DD` in frontmatter so native JS sorting and UTC formatting work without timezone bugs or custom parsers.
+- **Draft preview behavior:** `draft: true` posts appear in local `pnpm dev` for review, but are excluded from production builds. Set `draft: false` only when the post is approved to ship live.
 
 ---
 

@@ -65,6 +65,14 @@ export function estimateReadingTime(markdownContent: string): number {
   return Math.max(1, Math.ceil(readingTime(trimmed).minutes));
 }
 
+export function shouldIncludePost(post: Pick<BlogPostMeta, "draft">): boolean {
+  if (!post.draft) {
+    return true;
+  }
+
+  return process.env.NODE_ENV !== "production";
+}
+
 function normalizeDateField(value: unknown, fieldName: string, slug: string): string {
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     const iso = value.toISOString().slice(0, 10);

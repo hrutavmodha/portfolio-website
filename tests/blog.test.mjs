@@ -7,6 +7,7 @@ import {
   isValidIsoDate,
   isValidSlug,
   parseFrontmatter,
+  shouldIncludePost,
 } from "../src/lib/blog-utils.ts";
 
 test("isValidSlug accepts kebab-case slugs and rejects traversal/invalid chars", () => {
@@ -40,6 +41,26 @@ test("estimateReadingTime returns at least 1 minute and scales with word count",
   assert.equal(estimateReadingTime(""), 1);
   assert.equal(estimateReadingTime("short post"), 1);
   assert.equal(estimateReadingTime(new Array(450).fill("word").join(" ")), 3);
+});
+
+test("shouldIncludePost previews drafts locally but excludes them from production builds", () => {
+  const originalNodeEnv = process.env.NODE_ENV;
+
+  try {
+    process.env.NODE_ENV = "development";
+    assert.equal(shouldIncludePost({ draft: true }), true);
+    assert.equal(shouldIncludePost({ draft: false }), true);
+
+    process.env.NODE_ENV = "production";
+    assert.equal(shouldIncludePost({ draft: true }), false);
+    assert.equal(shouldIncludePost({ draft: false }), true);
+  } finally {
+    if (originalNodeEnv === undefined) {
+      delete process.env.NODE_ENV;
+    } else {
+      process.env.NODE_ENV = originalNodeEnv;
+    }
+  }
 });
 
 test("parseFrontmatter accepts valid fields, Date objects, and normalizes tags", () => {

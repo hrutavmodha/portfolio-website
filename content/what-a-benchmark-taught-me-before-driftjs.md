@@ -8,7 +8,7 @@ tags:
   - compilers
   - virtual-machines
   - reactivity
-draft: true
+draft: false
 ---
 
 *Quick note: I added the blog section to this portfolio much later. The story in this post is from around April to July 2026, before DriftJS was even a concrete design in my head.*
@@ -100,3 +100,5 @@ I started with a benchmark observation, explained it with the wrong mental model
 - and compile-time knowledge can remove avoidable runtime work.
 
 That correction changed how I thought about DriftJS. I still kept the register VM direction, but the reason shifted. DriftJS became an experiment in moving more UI update decisions to compile time.
+
+If anything here needs clarification, or if you want to discuss the VM and reactivity trade-offs in more detail, the DriftJS repo is open for issues and discussions: [github.com/driftjs-org/driftjs/](https://github.com/driftjs-org/driftjs/).
