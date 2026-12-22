@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
+import { FiArrowRight, FiCalendar, FiClock, FiSearch, FiTag, FiX } from "react-icons/fi";
 import { filterBlogPosts, type SearchableBlogPost } from "@/lib/blog-search";
 
 interface BlogSearchProps {
@@ -16,7 +16,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
   return (
     <div className="space-y-5">
       <div className="relative">
-        <Search
+        <FiSearch
           className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AA7B5]"
           aria-hidden="true"
         />
@@ -35,7 +35,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
             aria-label="Clear search"
             className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#9AA7B5] transition-colors hover:bg-[#1A222D] hover:text-[#F3F7FB] active:scale-95"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <FiX className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -59,11 +59,11 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
               >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[#9AA7B5] mb-2">
                   <span className="inline-flex items-center gap-1.5 text-[#BAE6FD]">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    <FiCalendar className="h-3.5 w-3.5" aria-hidden="true" />
                     <time dateTime={post.date}>{post.formattedDate}</time>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <FiClock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{post.readingTimeMinutes} min read</span>
                   </span>
                 </div>
@@ -79,10 +79,22 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
                   {post.summary}
                 </p>
 
-                <div className="mt-3 flex justify-end">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#BAE6FD] group-hover:text-[#E0F2FE] transition-colors">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <FiTag className="h-3.5 w-3.5 text-[#9AA7B5]" aria-hidden="true" />
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md px-2 py-0.5 font-mono text-[11px] font-medium border border-[#7DD3FC]/30 bg-[#7DD3FC]/10 text-[#BAE6FD]"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#BAE6FD] group-hover:text-[#E0F2FE] transition-colors ml-auto">
                     <span>Read post</span>
-                    <ArrowRight
+                    <FiArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />

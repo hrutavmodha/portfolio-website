@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ScrollReveal from "@/components/ScrollReveal";
+import { PERSONAL_INFO } from "@/data/projects";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +17,12 @@ const geistMono = Geist_Mono({
 const SITE_TITLE = "Hrutav Modha | Final-Year Diploma Student";
 const SITE_DESCRIPTION =
   "Personal portfolio of Hrutav Modha, a Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.";
+const PREVIEW_IMAGE = {
+  url: PERSONAL_INFO.avatarUrl,
+  width: 512,
+  height: 512,
+  alt: PERSONAL_INFO.name,
+} as const;
 
 function resolveSiteUrl(): URL | undefined {
   const configured =
@@ -67,25 +75,14 @@ export const metadata: Metadata = {
     ...(siteUrl ? { url: siteUrl.toString() } : {}),
     siteName: "Hrutav Modha Portfolio",
     type: "website",
-    ...(siteUrl
-      ? {
-          images: [
-            {
-              url: "/avatar-v3.jpg",
-              width: 400,
-              height: 400,
-              alt: "Hrutav Modha",
-            },
-          ],
-        }
-      : {}),
+    images: [PREVIEW_IMAGE],
   },
   twitter: {
     card: "summary",
     title: SITE_TITLE,
     description:
       "Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.",
-    ...(siteUrl ? { images: ["/avatar-v3.jpg"] } : {}),
+    images: [PREVIEW_IMAGE.url],
   },
 };
 
@@ -100,6 +97,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans selection:bg-[#7DD3FC]/30 selection:text-[#E0F2FE]">
+        <ScrollReveal />
         {children}
       </body>
     </html>

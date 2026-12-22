@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Par Score Calculator model preview">
+  <defs>
+    <style>
+      .box{fill:#141A22;stroke:#344253;stroke-width:2;rx:14}
+      .title{font:700 28px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#F3F7FB}
+      .label{font:600 20px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#BAE6FD}
+      .small{font:400 16px ui-sans-serif, system-ui, sans-serif;fill:#C2CEDA}
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0F14"/>
+  <text x="60" y="72" class="title">Par Score Calculator deterministic resource model</text>
+  <text x="60" y="108" class="small">An alternative to DLS using a 200-point innings energy container</text>
+  <rect x="60" y="180" width="1080" height="90" class="box"/>
+  <text x="100" y="220" class="label">200-point energy container</text>
+  <rect x="100" y="236" width="560" height="16" rx="8" fill="#7DD3FC"/>
+  <rect x="660" y="236" width="440" height="16" rx="8" fill="#223042"/>
+  <text x="100" y="278" class="small">Resources consumed (overs + wickets)</text>
+  <text x="740" y="278" class="small">Resources remaining</text>
+  <rect x="60" y="320" width="330" height="210" class="box"/>
+  <text x="100" y="370" class="label">Cross-coupled forfeiture</text>
+  <text x="100" y="410" class="small">Overs consumed and wickets lost</text>
+  <text x="100" y="438" class="small">jointly reduce remaining utility</text>
+  <rect x="435" y="320" width="330" height="210" class="box"/>
+  <text x="475" y="370" class="label">Dynamic stabilizer</text>
+  <text x="475" y="410" class="small">D = ceil((200 - R_used,1) / 4)</text>
+  <text x="475" y="438" class="small">prevents short-over distortions</text>
+  <rect x="810" y="320" width="330" height="210" class="box"/>
+  <text x="850" y="370" class="label">Empirical weights</text>
+  <text x="850" y="410" class="small">Derived from Cricsheet ball-by-ball data</text>
+  <text x="850" y="438" class="small">Documented in a LaTeX paper</text>
+</svg>

@@ -15,7 +15,9 @@ const publicDir = path.resolve(import.meta.dirname, "..", "public");
 test("all asset paths referenced in portfolio data exist under public/", () => {
   const assetPaths = [
     PERSONAL_INFO.avatarUrl,
+    PERSONAL_INFO.resumeUrl,
     ...PROJECTS.map((project) => project.logoUrl).filter(Boolean),
+    ...PROJECTS.map((project) => project.previewImageUrl).filter(Boolean),
   ];
 
   for (const assetPath of assetPaths) {
@@ -33,6 +35,8 @@ test("portfolio entries have unique identifiers and valid external URLs", () => 
 
   const urls = [
     PERSONAL_INFO.github,
+    PERSONAL_INFO.linkedin,
+    PERSONAL_INFO.x,
     ...PROJECTS.flatMap((p) => [p.liveUrl, p.githubUrl, p.docsUrl, p.npmUrl].filter(Boolean)),
     ...OPEN_SOURCE.map((o) => o.url),
   ];
@@ -55,6 +59,6 @@ test("nav links point to unique section anchors or internal routes", () => {
   for (const href of hrefs) {
     assert.match(href, /^(?:\/#[a-z-]+|\/[a-z-]+)$/);
   }
-  assert.ok(hrefs.includes("/#blog"));
+  assert.ok(hrefs.includes("/blog"));
   assert.ok(hrefs.includes("/#contact"));
 });

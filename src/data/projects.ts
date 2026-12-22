@@ -16,6 +16,8 @@ export interface Project {
   logoUrl?: string;
   logoWidth?: number;
   logoHeight?: number;
+  previewImageUrl?: string;
+  previewImageAlt?: string;
   accent: ProjectAccent;
   featuredGlow?: boolean;
 }
@@ -48,7 +50,7 @@ export const NAV_LINKS: NavLink[] = [
   { name: "Projects", href: "/#projects", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
   { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
   { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
-  { name: "Blog", href: "/#blog", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
+  { name: "Blog", href: "/blog", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
   { name: "Contact", href: "/#contact", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
 ];
 
@@ -59,6 +61,9 @@ export const PERSONAL_INFO = {
   title: "Final-Year Diploma Student",
   email: "modhahrutav@gmail.com",
   github: "https://github.com/hrutavmodha",
+  linkedin: "https://www.linkedin.com/in/hrutav-modha-72b55a367",
+  x: "https://x.com/hrutav53586/",
+  resumeUrl: "/resume.pdf",
 };
 
 export const PROJECTS: Project[] = [
@@ -67,17 +72,19 @@ export const PROJECTS: Project[] = [
     title: "DriftJS",
     tagline: "Experimental Web UI Framework & 256-Register Bytecode Virtual Machine",
     description:
-      "An in-browser frontend UI framework powered by a 256-register bytecode VM instead of a Virtual DOM, compiling .drift components directly into DOM-updating instructions.",
+      "An in-browser UI framework that compiles .drift components to 256-register bytecode executed by a VM instead of a Virtual DOM.",
     points: [
-      "Custom 14-opcode bytecode ISA with an AOT compiler pipeline (Lexer → Parser → Transformer → Bytecode).",
-      "Comment-anchored reactive regions (<!--if-->, <!--for-->) with Keyed LIS reconciliation.",
-      "Unified DriftClientVM / DriftServerVM execution with SSR hydration and monorepo tooling.",
+      "14-opcode ISA with an AOT compiler pipeline (lexer/parser/transformer/bytecode).",
+      "Comment-anchored reactive regions (<!--if-->, <!--for-->) with keyed LIS reconciliation.",
+      "Unified client/server VM execution with SSR hydration.",
     ],
     techStack: ["TypeScript", "Bytecode VM", "Compiler ISA", "Vite", "AST", "SSR"],
     githubUrl: "https://github.com/driftjs-org/driftjs",
     docsUrl: "https://github.com/driftjs-org/driftjs#readme",
     npmUrl: "https://www.npmjs.com/package/create-drift",
     logoUrl: "/driftjs-logo.png",
+    previewImageUrl: "/preview-driftjs.svg",
+    previewImageAlt: "Diagram showing DriftJS compile pipeline from .drift source to bytecode VM and DOM updates",
     accent: "sky",
     featuredGlow: true,
   },
@@ -86,15 +93,17 @@ export const PROJECTS: Project[] = [
     title: "Par Score Calculator Research",
     tagline: "Deterministic Resource-Based Cricket Par Score Model (Alternative to DLS)",
     description:
-      "An alternative to ICC's Duckworth-Lewis-Stern method for rain-interrupted cricket, modeling innings capacity as a deterministic 200-point energy container.",
+      "A deterministic alternative to DLS for rain-interrupted cricket, modeling innings capacity as a 200-point resource budget.",
     points: [
-      "Cross-coupled forfeiture modeling how overs consumed and wickets lost affect remaining utility.",
-      "Dynamic stabilizer (D = ceil((200 - R_used,1) / 4)) to prevent short-over distortions.",
-      "Empirical weights derived from Cricsheet ball-by-ball data, documented in a LaTeX paper.",
+      "Cross-coupled overs/wickets forfeiture model for remaining resource utility.",
+      "Dynamic stabilizer to avoid short-over distortions.",
+      "Empirical weights from Cricsheet ball-by-ball data, documented in LaTeX.",
     ],
     techStack: ["Python", "Applied Mathematics", "LaTeX", "Cricsheet Data", "Algorithm Design"],
     githubUrl: "https://github.com/hrutavmodha/par-score-calculator-research",
     docsUrl: "https://github.com/hrutavmodha/par-score-calculator-research#readme",
+    previewImageUrl: "/preview-par-score.svg",
+    previewImageAlt: "Diagram showing Par Score Calculator deterministic 200-point resource model",
     accent: "sky",
   },
   {
@@ -102,15 +111,17 @@ export const PROJECTS: Project[] = [
     title: "AI Sandboxer",
     tagline: "Multi-Agent Workflow Orchestrator with Host Linux POSIX ACLs",
     description:
-      "A TypeScript orchestrator for isolated multi-agent development using native Linux POSIX ACLs (setfacl) instead of containers.",
+      "A TypeScript orchestrator for isolated multi-agent development using native Linux POSIX ACLs instead of containers.",
     points: [
       "4-agent SDLC pipeline: Planner → Developer → Tester → Reviewer.",
-      "Per-stage host file isolation under dedicated system users via setfacl.",
-      "Clean-room boundaries: Developer cannot read tests; Tester cannot read source.",
+      "Per-stage file isolation with dedicated system users and setfacl.",
+      "Clean-room boundaries: developer can't read tests; tester can't read source.",
     ],
     techStack: ["TypeScript", "Linux POSIX ACLs", "Multi-Agent Systems", "Node.js"],
     githubUrl: "https://github.com/hrutavmodha/ai-sandboxer",
     docsUrl: "https://github.com/hrutavmodha/ai-sandboxer#readme",
+    previewImageUrl: "/preview-ai-sandboxer.svg",
+    previewImageAlt: "Diagram showing AI Sandboxer planner, developer, tester, reviewer flow with POSIX ACL isolation boundaries",
     accent: "sky",
   },
   {
@@ -118,17 +129,19 @@ export const PROJECTS: Project[] = [
     title: "Smex Store",
     tagline: "Full-Stack Esports Tournament Hub, Rank Boosting & Account Marketplace",
     description:
-      "A full-stack esports and gaming marketplace monorepo built with Next.js 16 and Fastify v5, covering tournaments, squad recruitment, boosting, and account trading.",
+      "A full-stack esports marketplace monorepo (Next.js 16 + Fastify v5) for tournaments, recruitment, boosting, and account trading.",
     points: [
-      "Tournament brackets (single/double elimination, round-robin) with live WebSocket updates and atomic roster recruitment.",
-      "Account marketplace with presigned S3/MinIO uploads, magic-byte validation, and an MLBB boosting calculator.",
-      "Argon2id auth, dual-token JWT with Redis sessions, rate limiting, and admin moderation.",
+      "Tournament brackets with live WebSocket updates and atomic roster recruitment.",
+      "Marketplace with presigned S3/MinIO uploads, magic-byte validation, and MLBB boosting tools.",
+      "Argon2id + dual-token JWT auth, Redis sessions/rate limiting, and admin moderation.",
     ],
     techStack: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "Redis", "Drizzle ORM", "WebSockets", "S3 / MinIO"],
     liveUrl: "https://smexofficial.in/",
     logoUrl: "/smex-store-logo.png",
     logoWidth: 84,
     logoHeight: 44,
+    previewImageUrl: "/preview-smex-store.png",
+    previewImageAlt: "Screenshot of Smex Store live website homepage",
     accent: "sky",
     featuredGlow: true,
   },

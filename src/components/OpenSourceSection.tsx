@@ -1,13 +1,13 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { FiArrowUpRight } from "react-icons/fi";
 import { OPEN_SOURCE } from "@/data/projects";
 import { OPEN_SOURCE_LINK_COLORS } from "@/lib/styles";
 
 export default function OpenSourceSection() {
   return (
     <section id="open-source" className="py-20 border-b border-[#1D2633]">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="space-y-2 mb-10">
+      <div className="mx-auto w-full px-8 sm:px-10 lg:px-14">
+        <div className="space-y-2 mb-10" data-reveal>
           <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#7DD3FC]" aria-hidden="true"></span>
             <span>Open Source Contributions</span>
@@ -17,7 +17,7 @@ export default function OpenSourceSection() {
           </p>
         </div>
 
-        <div className="divide-y divide-[#1D2633] border-t border-b border-[#1D2633]">
+        <div className="divide-y divide-[#1D2633] border-t border-b border-[#1D2633]" data-reveal>
           {OPEN_SOURCE.map((item) => (
             <div
               key={item.repo}
@@ -32,7 +32,7 @@ export default function OpenSourceSection() {
                 >
                   <span>{item.name}</span>
                   <span className="font-mono text-xs text-[#7DD3FC]/70 font-normal">({item.repo})</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-[#7DD3FC]" aria-hidden="true" />
+                  <FiArrowUpRight className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-[#7DD3FC]" aria-hidden="true" />
                 </a>
               </div>
 

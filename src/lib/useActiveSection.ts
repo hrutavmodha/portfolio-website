@@ -4,8 +4,17 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { NavLink } from "@/data/projects";
 
-const HEADER_OFFSET_PX = 120;
 const BOTTOM_THRESHOLD_PX = 4;
+
+function getActivationOffset(): number {
+  if (typeof window === "undefined") {
+    return 140;
+  }
+
+  // Switch slightly before a section hits the very top so the active state
+  // feels responsive while scrolling down through tall sections.
+  return Math.max(120, Math.min(220, Math.round(window.innerHeight * 0.28)));
+}
 
 function extractHomeSectionId(href: string): string | null {
   if (href.startsWith("/#")) {
@@ -54,9 +63,10 @@ export function useActiveSection(links: NavLink[]): string {
         return;
       }
 
+      const activationOffset = getActivationOffset();
       let current = "";
       for (const section of sections) {
-        if (section.element.getBoundingClientRect().top <= HEADER_OFFSET_PX) {
+        if (section.element.getBoundingClientRect().top <= activationOffset) {
           current = section.href;
         }
       }

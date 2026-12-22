@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="DriftJS architecture preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F14"/>
+      <stop offset="100%" stop-color="#111A24"/>
+    </linearGradient>
+    <style>
+      .box{fill:#141A22;stroke:#344253;stroke-width:2;rx:14}
+      .title{font:700 28px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#F3F7FB}
+      .label{font:600 20px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#BAE6FD}
+      .small{font:400 16px ui-sans-serif, system-ui, sans-serif;fill:#C2CEDA}
+      .arrow{stroke:#7DD3FC;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7DD3FC" />
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="60" y="72" class="title">DriftJS compile-to-bytecode pipeline</text>
+  <text x="60" y="108" class="small">.drift component → bytecode → VM executes DOM-updating instructions</text>
+
+  <rect x="60" y="170" width="220" height="110" class="box"/>
+  <text x="100" y="215" class="label">.drift</text>
+  <text x="100" y="250" class="small">source component</text>
+
+  <rect x="340" y="150" width="250" height="150" class="box"/>
+  <text x="380" y="200" class="label">AOT Compiler</text>
+  <text x="380" y="235" class="small">Lexer / Parser</text>
+  <text x="380" y="262" class="small">Transformer / Bytecode</text>
+
+  <rect x="650" y="170" width="220" height="110" class="box"/>
+  <text x="690" y="215" class="label">Bytecode</text>
+  <text x="690" y="250" class="small">14-opcode ISA</text>
+
+  <rect x="930" y="150" width="210" height="150" class="box"/>
+  <text x="965" y="200" class="label">256-reg VM</text>
+  <text x="965" y="235" class="small">client / server</text>
+  <text x="965" y="262" class="small">DOM instructions</text>
+
+  <path d="M280 225 L340 225" class="arrow"/>
+  <path d="M590 225 L650 225" class="arrow"/>
+  <path d="M870 225 L930 225" class="arrow"/>
+
+  <rect x="340" y="390" width="530" height="140" class="box"/>
+  <text x="380" y="440" class="label">Reactive binding map</text>
+  <text x="380" y="475" class="small">Map&lt;variable, instruction indexes[]&gt; built at compile time</text>
+  <text x="380" y="502" class="small">on change: lookup indexes → set VM IP → run DOM update</text>
+  <path d="M1035 300 L1035 350 L605 350 L605 390" class="arrow"/>
+</svg>

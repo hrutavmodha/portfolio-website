@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { BookOpenText } from "lucide-react";
+import { FiBookOpen } from "react-icons/fi";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogSearch from "@/components/BlogSearch";
@@ -29,13 +29,13 @@ export default function BlogPage() {
     <div className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans">
       <Navbar />
       <main className="flex-1 py-16 sm:py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="space-y-2 mb-12">
+        <div className="mx-auto w-full px-8 sm:px-10 lg:px-14">
+          <div className="space-y-2 mb-12" data-reveal>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2.5">
-              <BookOpenText className="h-5 w-5 text-[#7DD3FC]" aria-hidden="true" />
+              <FiBookOpen className="h-5 w-5 text-[#7DD3FC]" aria-hidden="true" />
               <span>Blog</span>
             </h1>
-            <p className="text-sm sm:text-base text-[#C2CEDA] max-w-2xl">
+            <p className="text-sm sm:text-base text-[#C2CEDA] max-w-none">
               Technical notes, stories behind projects, and lessons from building things from first principles.
             </p>
           </div>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="AI Sandboxer flow preview">
+  <defs>
+    <style>
+      .box{fill:#141A22;stroke:#344253;stroke-width:2;rx:14}
+      .title{font:700 28px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#F3F7FB}
+      .label{font:600 20px ui-monospace, SFMono-Regular, Menlo, monospace;fill:#BAE6FD}
+      .small{font:400 16px ui-sans-serif, system-ui, sans-serif;fill:#C2CEDA}
+      .arrow{stroke:#7DD3FC;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .deny{font:500 15px ui-sans-serif, system-ui, sans-serif;fill:#FCA5A5}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7DD3FC" />
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0F14"/>
+  <text x="60" y="72" class="title">AI Sandboxer multi-agent isolation flow</text>
+  <text x="60" y="108" class="small">Host Linux users + POSIX ACLs (setfacl) enforce clean-room boundaries per stage</text>
+
+  <rect x="60" y="200" width="210" height="100" class="box"/><text x="110" y="245" class="label">Planner</text><text x="95" y="275" class="small">writes plan/spec</text>
+  <rect x="330" y="200" width="210" height="100" class="box"/><text x="370" y="245" class="label">Developer</text><text x="365" y="275" class="small">writes source</text>
+  <rect x="600" y="200" width="210" height="100" class="box"/><text x="660" y="245" class="label">Tester</text><text x="640" y="275" class="small">writes/runs tests</text>
+  <rect x="870" y="200" width="240" height="100" class="box"/><text x="930" y="245" class="label">Reviewer</text><text x="915" y="275" class="small">reviews outcome</text>
+
+  <path d="M270 250 L330 250" class="arrow"/>
+  <path d="M540 250 L600 250" class="arrow"/>
+  <path d="M810 250 L870 250" class="arrow"/>
+
+  <rect x="180" y="390" width="840" height="150" class="box"/>
+  <text x="230" y="438" class="label">POSIX ACL boundaries</text>
+  <text x="230" y="472" class="small">Developer cannot read tests</text>
+  <text x="230" y="500" class="small">Tester cannot read source</text>
+  <text x="620" y="472" class="small">Each stage runs as a dedicated system user</text>
+  <text x="620" y="500" class="deny">No containers required</text>
+</svg>

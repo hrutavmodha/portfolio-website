@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
-import GithubIcon from "@/components/icons/GithubIcon";
+import { FiFileText, FiMenu, FiX, FiArrowUpRight, FiChevronRight, FiMail } from "react-icons/fi";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import type { NavLink } from "@/data/projects";
 import { useActiveSection } from "@/lib/useActiveSection";
 
@@ -11,6 +11,8 @@ interface MobileNavProps {
   links: NavLink[];
   githubUrl: string;
   email: string;
+  linkedinUrl: string;
+  resumeUrl: string;
 }
 
 interface ActiveBarState {
@@ -27,7 +29,7 @@ const INITIAL_ACTIVE_BAR: ActiveBarState = {
   visible: false,
 };
 
-export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
+export default function MobileNav({ links, githubUrl, email, linkedinUrl, resumeUrl }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const activeHref = useActiveSection(links);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -104,7 +106,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
         aria-controls="mobile-nav-drawer"
         className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 rounded-xl text-[#D7E1EA] hover:text-[#F3F7FB] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer select-none"
       >
-        <Menu className="h-6 w-6 text-[#D7E1EA] block" aria-hidden="true" />
+        <FiMenu className="h-6 w-6 text-[#D7E1EA] block" aria-hidden="true" />
       </button>
 
       {/* Backdrop */}
@@ -132,7 +134,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
         }`}
       >
         <div className="h-16 px-6 bg-[#101720] border-b border-[#263041] flex items-center justify-between shrink-0">
-          <span className="font-mono text-sm font-bold text-[#F3F7FB]">Menu</span>
+          <span className="font-mono text-sm font-bold text-[#F3F7FB]">FiMenu</span>
           <button
             ref={closeButtonRef}
             type="button"
@@ -140,7 +142,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
             aria-label="Close navigation menu"
             className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-[#BAE6FD] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer"
           >
-            <X className="h-6 w-6" aria-hidden="true" />
+            <FiX className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
 
@@ -182,33 +184,57 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
                     <span className={`h-2.5 w-2.5 rounded-full ${link.dotColor}`} aria-hidden="true" />
                     <span>{link.name}</span>
                   </span>
-                  <ChevronRight className="h-4 w-4 text-[#9AA7B5]" aria-hidden="true" />
+                  <FiChevronRight className="h-4 w-4 text-[#9AA7B5]" aria-hidden="true" />
                 </Link>
               );
             })}
           </nav>
 
-          <div className="pt-4 border-t border-[#1D2633] flex items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#1D2633] space-y-3">
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#263041] bg-[#141A22] text-sm font-medium text-[#D7E1EA] hover:text-[#F3F7FB] active:scale-95 transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#263041] bg-[#141A22] text-sm font-medium text-[#D7E1EA] hover:text-[#F3F7FB] active:scale-95 transition-all"
             >
-              <GithubIcon className="h-4 w-4" />
+              <FaGithub className="h-4 w-4" aria-hidden="true" />
               <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
+              <FiArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
+            </a>
+
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#263041] bg-[#141A22] text-sm font-medium text-[#D7E1EA] hover:text-[#F3F7FB] active:scale-95 transition-all"
+            >
+              <FaLinkedin className="h-4 w-4" aria-hidden="true" />
+              <span>LinkedIn</span>
+              <FiArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
+            </a>
+
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#263041] bg-[#141A22] text-sm font-medium text-[#D7E1EA] hover:text-[#F3F7FB] active:scale-95 transition-all"
+            >
+              <FiFileText className="h-4 w-4" aria-hidden="true" />
+              <span>Resume</span>
+              <FiArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${email}`}
               onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 text-sm font-mono font-medium text-[#BAE6FD] hover:bg-[#7DD3FC]/16 hover:border-[#7DD3FC] active:scale-95 transition-all"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 text-sm font-mono font-medium text-[#BAE6FD] hover:bg-[#7DD3FC]/16 hover:border-[#7DD3FC] active:scale-95 transition-all"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
+              <FiMail className="h-4 w-4" aria-hidden="true" />
               <span>Email Me</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
+              <FiArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
             </a>
           </div>
         </div>
