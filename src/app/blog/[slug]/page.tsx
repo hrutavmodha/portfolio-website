@@ -59,11 +59,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <div className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans">
       <Navbar />
-      <main className="flex-1 py-12 sm:py-20">
-        <article className="mx-auto max-w-2xl px-6">
+      <main className="flex-1 py-12 sm:py-16">
+        <article className="mx-auto w-full max-w-5xl px-6">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#9AA7B5] hover:text-[#6FE6D8] transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#9AA7B5] hover:text-[#7DD3FC] transition-colors mb-8"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Blog</span>
@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <header className="space-y-4 pb-8 mb-8 border-b border-[#223042]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[#9AA7B5]">
-              <span className="inline-flex items-center gap-1.5 text-[#5FE3D2]">
+              <span className="inline-flex items-center gap-1.5 text-[#BAE6FD]">
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
               </span>
@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md px-2.5 py-0.5 font-mono text-[11px] font-medium border border-[#3DD6C3]/30 bg-[#3DD6C3]/10 text-[#5FE3D2]"
+                  className="rounded-md px-2.5 py-0.5 font-mono text-[11px] font-medium border border-[#7DD3FC]/30 bg-[#7DD3FC]/10 text-[#BAE6FD]"
                 >
                   #{tag}
                 </span>
@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="mt-12 pt-8 border-t border-[#223042]">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 hover:bg-[#3DD6C3]/16 text-sm font-mono font-medium text-[#5FE3D2] hover:text-[#F3F7FB] hover:border-[#3DD6C3] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_14px_rgba(61,214,195,0.2)] active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 hover:bg-[#7DD3FC]/16 text-sm font-mono font-medium text-[#BAE6FD] hover:text-[#F3F7FB] hover:border-[#7DD3FC] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_14px_rgba(125,211,252,0.2)] active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to all posts</span>

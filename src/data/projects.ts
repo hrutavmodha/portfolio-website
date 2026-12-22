@@ -1,6 +1,6 @@
-export type ProjectAccent = "amber" | "purple" | "emerald" | "cyan";
-export type DomainAccent = "amber" | "sky" | "purple" | "emerald";
-export type OpenSourceAccent = "sky" | "emerald" | "purple";
+export type ProjectAccent = "sky";
+export type DomainAccent = "sky";
+export type OpenSourceAccent = "sky";
 
 export interface Project {
   id: string;
@@ -45,17 +45,17 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { name: "Projects", href: "/#projects", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
-  { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
-  { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
-  { name: "Blog", href: "/#blog", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
-  { name: "Contact", href: "/#contact", hoverColor: "hover:text-[#5FE3D2]", activeColor: "text-[#5FE3D2]", dotColor: "bg-[#3DD6C3]" },
+  { name: "Projects", href: "/#projects", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
+  { name: "Open Source", href: "/#open-source", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
+  { name: "Focus Areas", href: "/#focus", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
+  { name: "Blog", href: "/#blog", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
+  { name: "Contact", href: "/#contact", hoverColor: "hover:text-[#BAE6FD]", activeColor: "text-[#BAE6FD]", dotColor: "bg-[#7DD3FC]" },
 ];
 
 export const PERSONAL_INFO = {
   name: "Hrutav Modha",
   handle: "hrutavmodha",
-  avatarUrl: "/avatar.jpg",
+  avatarUrl: "/avatar-v3.jpg",
   title: "Final-Year Diploma Student",
   email: "modhahrutav@gmail.com",
   github: "https://github.com/hrutavmodha",
@@ -67,20 +67,18 @@ export const PROJECTS: Project[] = [
     title: "DriftJS",
     tagline: "Experimental Web UI Framework & 256-Register Bytecode Virtual Machine",
     description:
-      "A frontend UI framework powered by an in-browser register-based Bytecode Virtual Machine. Built to explore what UI rendering looks like without a Virtual DOM by compiling .drift components into bytecode instructions executed across 256 virtual registers with comment-anchored DOM updates.",
+      "An in-browser frontend UI framework powered by a 256-register bytecode VM instead of a Virtual DOM, compiling .drift components directly into DOM-updating instructions.",
     points: [
-      "256-register VM executing a custom 15-opcode bytecode ISA directly against DOM nodes.",
-      "AOT compiler pipeline: Lexer → Parser → Transformer → Bytecode & Constant Pool Generator.",
+      "Custom 14-opcode bytecode ISA with an AOT compiler pipeline (Lexer → Parser → Transformer → Bytecode).",
       "Comment-anchored reactive regions (<!--if-->, <!--for-->) with Keyed LIS reconciliation.",
-      "Unified client (DriftClientVM) and server (DriftServerVM) execution with SSR hydration.",
-      "Monorepo tooling: create-drift CLI, Vite plugin, VS Code extension, ESLint, and Prettier plugins.",
+      "Unified DriftClientVM / DriftServerVM execution with SSR hydration and monorepo tooling.",
     ],
     techStack: ["TypeScript", "Bytecode VM", "Compiler ISA", "Vite", "AST", "SSR"],
     githubUrl: "https://github.com/driftjs-org/driftjs",
     docsUrl: "https://github.com/driftjs-org/driftjs#readme",
     npmUrl: "https://www.npmjs.com/package/create-drift",
     logoUrl: "/driftjs-logo.png",
-    accent: "amber",
+    accent: "sky",
     featuredGlow: true,
   },
   {
@@ -88,55 +86,50 @@ export const PROJECTS: Project[] = [
     title: "Par Score Calculator Research",
     tagline: "Deterministic Resource-Based Cricket Par Score Model (Alternative to DLS)",
     description:
-      "A mathematical paper and computational model exploring an alternative to the ICC Duckworth-Lewis-Stern method for rain-interrupted cricket. It models innings capacity as a deterministic 200-point container of potential energy, accounting for overs consumed and wickets lost through cross-coupled forfeiture.",
+      "An alternative to ICC's Duckworth-Lewis-Stern method for rain-interrupted cricket, modeling innings capacity as a deterministic 200-point energy container.",
     points: [
-      "Deterministic 200-point physical vessel model (P_total = 200) instead of statistical regression curves.",
-      "Cross-coupled forfeiture: Models how overs consumed risk wickets, and wickets lost reduce the utility of remaining overs.",
-      "Dynamic Stabilizer (D = ceil((200 - R_used,1) / 4)) to prevent distortions in short-over matches.",
-      "Empirical weight derivation from historical international ball-by-ball data (Cricsheet).",
-      "Formal academic specification paper authored and compiled in LaTeX.",
+      "Cross-coupled forfeiture modeling how overs consumed and wickets lost affect remaining utility.",
+      "Dynamic stabilizer (D = ceil((200 - R_used,1) / 4)) to prevent short-over distortions.",
+      "Empirical weights derived from Cricsheet ball-by-ball data, documented in a LaTeX paper.",
     ],
     techStack: ["Python", "Applied Mathematics", "LaTeX", "Cricsheet Data", "Algorithm Design"],
     githubUrl: "https://github.com/hrutavmodha/par-score-calculator-research",
     docsUrl: "https://github.com/hrutavmodha/par-score-calculator-research#readme",
-    accent: "emerald",
+    accent: "sky",
   },
   {
     id: "ai-sandboxer",
     title: "AI Sandboxer",
     tagline: "Multi-Agent Workflow Orchestrator with Host Linux POSIX ACLs",
     description:
-      "A TypeScript orchestrator built to experiment with isolated multi-agent software development. It enforces clean-room boundaries between planning, developing, testing, and reviewing stages by dynamically updating Linux POSIX Access Control Lists (setfacl) natively on the host OS.",
+      "A TypeScript orchestrator for isolated multi-agent development using native Linux POSIX ACLs (setfacl) instead of containers.",
     points: [
-      "4-agent SDLC workflow: Planner (tasks.json) → Developer (src/) → Tester (tests/) → Reviewer (verification).",
-      "Host-level file isolation using setfacl commands under dedicated system user accounts.",
-      "Clean-room separation: Developer cannot inspect tests; Tester cannot inspect implementation.",
-      "Runs directly on Linux host without the overhead of container virtualization.",
+      "4-agent SDLC pipeline: Planner → Developer → Tester → Reviewer.",
+      "Per-stage host file isolation under dedicated system users via setfacl.",
+      "Clean-room boundaries: Developer cannot read tests; Tester cannot read source.",
     ],
     techStack: ["TypeScript", "Linux POSIX ACLs", "Multi-Agent Systems", "Node.js"],
     githubUrl: "https://github.com/hrutavmodha/ai-sandboxer",
     docsUrl: "https://github.com/hrutavmodha/ai-sandboxer#readme",
-    accent: "cyan",
+    accent: "sky",
   },
   {
     id: "smex-store",
     title: "Smex Store",
     tagline: "Full-Stack Esports Tournament Hub, Rank Boosting & Account Marketplace",
     description:
-      "A production full-stack gaming community and esports operations platform built as a TypeScript monorepo with Next.js 16 and Fastify v5. Unifies tournament brackets, squad recruitment, an MLBB rank boosting calculator, and a peer-to-peer account marketplace behind zero-trust auth and admin moderation.",
+      "A full-stack esports and gaming marketplace monorepo built with Next.js 16 and Fastify v5, covering tournaments, squad recruitment, boosting, and account trading.",
     points: [
-      "Tournament engine with deterministic lifecycle states, single/double-elimination & round-robin brackets, and live WebSocket updates.",
-      "Atomic squad recruitment pipeline with role hierarchy and transactional capacity checks preventing roster over-booking.",
-      "Verified account marketplace using direct-to-S3/MinIO presigned uploads, binary magic-byte inspection, and dynamic deal badges.",
-      "Dual-mode MLBB rank boosting calculator (Sub-Mythic fixed tiers & progressive Mythic star curves) with dispatch links.",
-      "Zero-trust auth & governance: Argon2id hashing, dual-token JWT + Redis session tracking, rate limiting, and admin moderation routes.",
+      "Tournament brackets (single/double elimination, round-robin) with live WebSocket updates and atomic roster recruitment.",
+      "Account marketplace with presigned S3/MinIO uploads, magic-byte validation, and an MLBB boosting calculator.",
+      "Argon2id auth, dual-token JWT with Redis sessions, rate limiting, and admin moderation.",
     ],
     techStack: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "Redis", "Drizzle ORM", "WebSockets", "S3 / MinIO"],
     liveUrl: "https://smexofficial.in/",
     logoUrl: "/smex-store-logo.png",
     logoWidth: 84,
     logoHeight: 44,
-    accent: "purple",
+    accent: "sky",
     featuredGlow: true,
   },
 ];
@@ -158,7 +151,7 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     role: "Benchmark Author",
     summary:
       "Authored and submitted the keyed benchmark implementation for DriftJS (frameworks/keyed/drift) to measure DOM reconciliation performance.",
-    accent: "emerald",
+    accent: "sky",
   },
   {
     repo: "WebEferen/ripple-router",
@@ -167,7 +160,7 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     role: "Contributor",
     summary:
       "Helped build the documentation platform and contributed guides on typed route parameter inference.",
-    accent: "purple",
+    accent: "sky",
   },
 ];
 
@@ -185,7 +178,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   },
   {
     title: "Compilers & Virtual Machines",
-    accent: "amber",
+    accent: "sky",
     icon: "cpu",
     items: [
       "Register-based virtual machines & bytecode ISAs",
@@ -197,7 +190,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   },
   {
     title: "Web Development",
-    accent: "purple",
+    accent: "sky",
     icon: "layout",
     items: [
       "Full-stack web apps with Next.js App Router, React, and TypeScript",
@@ -208,7 +201,7 @@ export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
   },
   {
     title: "Backend Systems & Architecture",
-    accent: "emerald",
+    accent: "sky",
     icon: "server",
     items: [
       "RESTful API design and real-time WebSocket communication",

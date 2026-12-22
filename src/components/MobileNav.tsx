@@ -23,7 +23,7 @@ interface ActiveBarState {
 const INITIAL_ACTIVE_BAR: ActiveBarState = {
   top: 0,
   height: 0,
-  colorClass: "bg-[#3DD6C3]",
+  colorClass: "bg-[#7DD3FC]",
   visible: false,
 };
 
@@ -138,7 +138,7 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close navigation menu"
-            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-[#5FE3D2] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer"
+            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-[#BAE6FD] hover:bg-[#1D2633] active:scale-90 transition-all cursor-pointer"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -198,17 +198,17 @@ export default function MobileNav({ links, githubUrl, email }: MobileNavProps) {
             >
               <GithubIcon className="h-4 w-4" />
               <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#5FE3D2]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${email}`}
               onClick={() => setIsOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 text-sm font-mono font-medium text-[#5FE3D2] hover:bg-[#3DD6C3]/16 hover:border-[#3DD6C3] active:scale-95 transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 text-sm font-mono font-medium text-[#BAE6FD] hover:bg-[#7DD3FC]/16 hover:border-[#7DD3FC] active:scale-95 transition-all"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Email Me</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#3DD6C3]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
             </a>
           </div>
         </div>

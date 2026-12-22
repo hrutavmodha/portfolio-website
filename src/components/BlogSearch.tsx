@@ -26,7 +26,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by title, tag, or keyword..."
           aria-label="Search blog posts"
-          className="w-full rounded-xl border border-[#263041] bg-[#141A22] py-3 pl-11 pr-11 font-mono text-sm text-[#E6EDF3] outline-none transition-colors placeholder:text-[#6F7E8E] hover:border-[#344253] focus:border-[#3DD6C3] focus:ring-1 focus:ring-[#3DD6C3]/40"
+          className="w-full rounded-xl border border-[#263041] bg-[#141A22] py-3 pl-11 pr-11 font-mono text-sm text-[#E6EDF3] outline-none transition-colors placeholder:text-[#6F7E8E] hover:border-[#344253] focus:border-[#7DD3FC] focus:ring-1 focus:ring-[#7DD3FC]/40"
         />
         {query.length > 0 && (
           <button
@@ -55,10 +55,10 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
             <article key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group block rounded-xl border border-[#263041] border-l-4 border-l-[#3DD6C3] bg-[#141A22] px-5 py-4 sm:px-6 sm:py-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1A222D] hover:border-[#3DD6C3] shadow-md shadow-black/30"
+                className="group block rounded-xl border border-[#263041] border-l-4 border-l-[#7DD3FC] bg-[#141A22] px-5 py-4 sm:px-6 sm:py-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1A222D] hover:border-[#7DD3FC] shadow-md shadow-black/30"
               >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[#9AA7B5] mb-2">
-                  <span className="inline-flex items-center gap-1.5 text-[#5FE3D2]">
+                  <span className="inline-flex items-center gap-1.5 text-[#BAE6FD]">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     <time dateTime={post.date}>{post.formattedDate}</time>
                   </span>
@@ -68,7 +68,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
                   </span>
                 </div>
 
-                <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#F3F7FB] group-hover:text-[#B7FFF5] transition-colors">
+                <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#F3F7FB] group-hover:text-[#E0F2FE] transition-colors">
                   {post.title}
                 </h2>
 
@@ -80,7 +80,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
                 </p>
 
                 <div className="mt-3 flex justify-end">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#5FE3D2] group-hover:text-[#B7FFF5] transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#BAE6FD] group-hover:text-[#E0F2FE] transition-colors">
                     <span>Read post</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

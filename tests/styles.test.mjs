@@ -17,11 +17,13 @@ test("getTechBadgeClass matches case-insensitively and trims whitespace", () => 
   assert.equal(getTechBadgeClass("Node.js"), getTechBadgeClass("node.js"));
 });
 
-test("getTechBadgeClass does not suffer substring collisions", () => {
-  const astClass = getTechBadgeClass("AST");
-  const fastApiClass = getTechBadgeClass("FastAPI");
-  assert.notEqual(fastApiClass, astClass);
-  assert.match(fastApiClass, /sky/);
+test("getTechBadgeClass returns uniform light-blue classes for all tech labels", () => {
+  const expected = getTechBadgeClass("TypeScript");
+  assert.match(expected, /sky/);
+  assert.equal(getTechBadgeClass("AST"), expected);
+  assert.equal(getTechBadgeClass("FastAPI"), expected);
+  assert.equal(getTechBadgeClass("Python"), expected);
+  assert.equal(getTechBadgeClass("Node.js"), expected);
 });
 
 test("getTechBadgeClass falls back safely for unknown and prototype keys", () => {
@@ -33,12 +35,10 @@ test("getTechBadgeClass falls back safely for unknown and prototype keys", () =>
 });
 
 test("getTechBadgeClass returns consistent classes for project tech stacks", () => {
-  assert.match(getTechBadgeClass("Python"), /yellow/);
-  assert.match(getTechBadgeClass("Node.js"), /emerald/);
   for (const item of PROJECTS) {
     for (const tech of item.techStack) {
       assert.equal(typeof getTechBadgeClass(tech), "string");
-      assert.ok(getTechBadgeClass(tech).length > 0);
+      assert.match(getTechBadgeClass(tech), /sky/);
     }
   }
 });

@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       ? {
           images: [
             {
-              url: "/avatar.jpg",
+              url: "/avatar-v3.jpg",
               width: 400,
               height: 400,
               alt: "Hrutav Modha",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description:
       "Final-Year Diploma Student from India exploring compilers, web runtimes, backend systems, and full-stack platforms.",
-    ...(siteUrl ? { images: ["/avatar.jpg"] } : {}),
+    ...(siteUrl ? { images: ["/avatar-v3.jpg"] } : {}),
   },
 };
 
@@ -99,7 +99,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans selection:bg-[#3DD6C3]/30 selection:text-[#D7FFF9]">
+      <body className="min-h-screen bg-[#0B0F14] text-[#E6EDF3] flex flex-col font-sans selection:bg-[#7DD3FC]/30 selection:text-[#E0F2FE]">
         {children}
       </body>
     </html>

@@ -32,7 +32,7 @@ export default function BlogPage() {
         <div className="mx-auto max-w-5xl px-6">
           <div className="space-y-2 mb-12">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2.5">
-              <BookOpenText className="h-5 w-5 text-[#3DD6C3]" aria-hidden="true" />
+              <BookOpenText className="h-5 w-5 text-[#7DD3FC]" aria-hidden="true" />
               <span>Blog</span>
             </h1>
             <p className="text-sm sm:text-base text-[#C2CEDA] max-w-2xl">

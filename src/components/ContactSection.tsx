@@ -37,7 +37,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-20">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="max-w-xl space-y-5 rounded-2xl border border-[#263041] bg-[#141A22] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#3DD6C3] hover:bg-[#1A222D] shadow-md shadow-black/30 hover:shadow-[0_14px_35px_-4px_rgba(61,214,195,0.18)] hover:-translate-y-1">
+        <div className="max-w-xl space-y-5 rounded-2xl border border-[#263041] bg-[#141A22] p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#7DD3FC] hover:bg-[#1A222D] shadow-md shadow-black/30 hover:shadow-[0_14px_35px_-4px_rgba(125,211,252,0.18)] hover:-translate-y-1">
           <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#7DD3FC]" aria-hidden="true"></span>
             <span>Contact</span>
@@ -49,24 +49,24 @@ export default function ContactSection() {
 
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 text-sm font-mono">
             <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[#5FE3D2]" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="text-[#7DD3FC] hover:text-[#BFEFFF] font-semibold underline underline-offset-4 decoration-[#3DD6C3]/50 hover:decoration-[#B7FFF5] transition-colors"
+                className="text-[#BAE6FD] hover:text-[#E0F2FE] font-semibold underline underline-offset-4 decoration-[#7DD3FC]/50 hover:decoration-[#E0F2FE] transition-colors"
               >
                 {PERSONAL_INFO.email}
               </a>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-[#C2CEDA] hover:text-[#F3F7FB] transition-all duration-200 p-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] hover:border-[#3DD6C3] active:scale-95 cursor-pointer shadow-xs"
+                className="text-[#C2CEDA] hover:text-[#F3F7FB] transition-all duration-200 p-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] hover:border-[#7DD3FC] active:scale-95 cursor-pointer shadow-xs"
                 title={copyStatus === "error" ? "Could not copy email address" : "Copy email address"}
                 aria-label="Copy email address"
               >
                 {copyStatus === "copied" ? (
-                  <Check className="h-4 w-4 text-[#3DD6C3]" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
                 ) : copyStatus === "error" ? (
-                  <AlertCircle className="h-4 w-4 text-[#3DD6C3]" aria-hidden="true" />
+                  <AlertCircle className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
                 ) : (
                   <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
@@ -86,11 +86,11 @@ export default function ContactSection() {
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#9AB5FF] hover:text-[#D2DEFF] font-medium transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 text-[#BAE6FD] hover:text-[#E0F2FE] font-medium transition-all duration-200 hover:-translate-y-0.5"
             >
               <GithubIcon className="h-4 w-4" />
               <span>github.com/{PERSONAL_INFO.handle}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#8AA9FF]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -43,10 +43,10 @@ test("portfolio entries have unique identifiers and valid external URLs", () => 
   }
 });
 
-test("Official JS Framework Benchmark uses emerald accent", () => {
+test("Official JS Framework Benchmark uses sky accent", () => {
   const benchmark = OPEN_SOURCE.find((item) => item.repo === "krausest/js-framework-benchmark");
   assert.ok(benchmark);
-  assert.equal(benchmark.accent, "emerald");
+  assert.equal(benchmark.accent, "sky");
 });
 
 test("nav links point to unique section anchors or internal routes", () => {

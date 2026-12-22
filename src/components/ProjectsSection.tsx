@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, BookOpen, Globe, Package } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { PROJECTS } from "@/data/projects";
-import { PROJECT_THEMES, getTechBadgeClass } from "@/lib/styles";
+import { PROJECT_THEMES } from "@/lib/styles";
 
 export default function ProjectsSection() {
   return (
@@ -11,7 +11,7 @@ export default function ProjectsSection() {
       <div className="mx-auto max-w-5xl px-6">
         <div className="space-y-2 mb-12">
           <h2 className="text-xl font-bold tracking-tight text-[#F3F7FB] font-mono flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F2C46D]" aria-hidden="true"></span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7DD3FC]" aria-hidden="true"></span>
             <span>Top Projects</span>
           </h2>
           <p className="text-sm text-[#C2CEDA]">
@@ -19,14 +19,14 @@ export default function ProjectsSection() {
           </p>
         </div>
 
-        <div className="space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((project) => {
             const theme = PROJECT_THEMES[project.accent];
             return (
               <article
                 key={project.id}
                 id={project.id}
-                className={`group relative overflow-hidden space-y-6 rounded-2xl border border-[#263041] border-l-4 ${theme.borderAccent} bg-[#141A22] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1A222D] shadow-md shadow-black/30 ${theme.cardHover}`}
+                className={`group relative flex flex-col overflow-hidden space-y-5 rounded-2xl border border-[#263041] border-l-4 ${theme.borderAccent} bg-[#141A22] p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#1A222D] shadow-md shadow-black/30 ${theme.cardHover}`}
               >
                 {project.featuredGlow && (
                   <div
@@ -34,7 +34,7 @@ export default function ProjectsSection() {
                   />
                 )}
 
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#263041] pb-5">
+                <div className="relative z-10 flex flex-col gap-4 border-b border-[#263041] pb-5">
                   <div className="flex items-start gap-4">
                     {project.logoUrl && (
                       <Image
@@ -55,17 +55,17 @@ export default function ProjectsSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0 shrink-0 text-xs font-mono">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 hover:bg-[#3DD6C3]/16 text-[#5FE3D2] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 hover:bg-[#7DD3FC]/16 text-[#BAE6FD] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7DD3FC] hover:shadow-[0_4px_12px_rgba(125,211,252,0.22)] active:scale-95 shadow-xs font-medium"
                       >
                         <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Live Site</span>
-                        <ArrowUpRight className="h-3 w-3 text-[#3DD6C3]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#7DD3FC]" aria-hidden="true" />
                       </a>
                     )}
 
@@ -74,7 +74,7 @@ export default function ProjectsSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7DD3FC] hover:shadow-[0_4px_12px_rgba(125,211,252,0.22)] active:scale-95 shadow-xs font-medium"
                       >
                         <GithubIcon className="h-3.5 w-3.5" />
                         <span>Source</span>
@@ -87,7 +87,7 @@ export default function ProjectsSection() {
                         href={project.docsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.22)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#344253] bg-[#0F151C] hover:bg-[#1F2935] text-[#D7E1EA] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7DD3FC] hover:shadow-[0_4px_12px_rgba(125,211,252,0.22)] active:scale-95 shadow-xs font-medium"
                       >
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Readme</span>
@@ -100,17 +100,17 @@ export default function ProjectsSection() {
                         href={project.npmUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3DD6C3]/40 bg-[#3DD6C3]/10 hover:bg-[#3DD6C3]/16 text-[#5FE3D2] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3DD6C3] hover:shadow-[0_4px_12px_rgba(61,214,195,0.2)] active:scale-95 shadow-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#7DD3FC]/40 bg-[#7DD3FC]/10 hover:bg-[#7DD3FC]/16 text-[#BAE6FD] hover:text-[#F3F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7DD3FC] hover:shadow-[0_4px_12px_rgba(125,211,252,0.2)] active:scale-95 shadow-xs font-medium"
                       >
                         <Package className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>npm</span>
-                        <ArrowUpRight className="h-3 w-3 text-[#3DD6C3]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 text-[#7DD3FC]" aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
 
-                <p className="relative z-10 text-sm sm:text-base text-[#D7E1EA] leading-relaxed">
+                <p className="relative z-10 text-sm text-[#D7E1EA] leading-relaxed">
                   {project.description}
                 </p>
 
@@ -121,17 +121,6 @@ export default function ProjectsSection() {
                     </li>
                   ))}
                 </ul>
-
-                <div className="relative z-10 flex flex-wrap gap-2 pt-2">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-medium border transition-all duration-200 hover:scale-105 cursor-default ${getTechBadgeClass(tech)}`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </article>
             );
           })}

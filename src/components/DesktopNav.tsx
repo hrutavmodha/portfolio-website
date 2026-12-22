@@ -19,7 +19,7 @@ interface IndicatorState {
 const INITIAL_INDICATOR: IndicatorState = {
   left: 0,
   width: 0,
-  colorClass: "bg-[#3DD6C3]",
+  colorClass: "bg-[#7DD3FC]",
   visible: false,
 };
 
