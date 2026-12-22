@@ -1,104 +1,54 @@
 ---
 title: "What a JS Framework Benchmark Taught Me Before DriftJS"
 date: "2026-12-21"
-summary: "A keyed benchmark result, a wrong assumption borrowed from interpreter design, and the compile-time reactive binding map that eventually shaped DriftJS."
+updated: "2026-12-22"
+summary: "A keyed benchmark result, a wrong guess borrowed from interpreter design, and the compile-time reactive binding idea that actually stayed in DriftJS."
 tags:
   - driftjs
-  - javascript
   - compilers
   - virtual-machines
   - reactivity
 draft: false
 ---
 
-> **Quick Note:** I added the blog section to this portfolio much later. The story in this post is from around April to July 2026, before DriftJS was even a concrete design in my head.
+> **Quick Note:** I added the blog section much later. This story is from around April to July 2026, right before I started writing DriftJS.
 
-## The benchmark that sent me down the wrong path
+While browsing [`js-framework-benchmark`](https://github.com/krausest/js-framework-benchmark), Ember caught my eye because its overall keyed performance looked rough, even slower than React in the run I checked. I had recently finished *Crafting Interpreters*, so VM architecture was still fresh in my head. My first guess was predictable: maybe Ember was slow because of a stack-VM-style design. That guess pushed me toward a plan for any framework I might build later: use a register VM instead of a stack VM.
 
-The first spark came from looking at the [`js-framework-benchmark`](https://github.com/krausest/js-framework-benchmark) results. In the keyed benchmark, Ember stood out to me because its overall performance was poor, even worse than React.
+On paper, that sounded solid. Register VMs avoid a lot of push and pop traffic, take fewer instructions for the same work, and feel closer to how CPUs work. If dispatch overhead was part of the problem, switching VM shapes looked like a reasonable fix.
 
-At the time, I had recently read *Crafting Interpreters* and was deep in the “how programming languages work” mindset. So I made a confident-sounding assumption: maybe Ember was slow because of a stack-VM-style architecture.
+## I blamed the wrong layer
 
-That assumption mattered, because it pushed me toward a design choice for a future JavaScript framework idea: **use a register VM instead of a stack VM**.
+When I actually looked into Ember's architecture, that theory fell apart. I don't want to overclaim implementation details I no longer remember cleanly, but what stuck with me was that Ember's slowness came down to its reactivity and update traversal (something like walking a linked-list-like structure to find what changed), not stack-vs-register dispatch.
 
-## The assumption sounded reasonable
+It also changed how I think about VMs running inside V8. JavaScript is already interpreted and JIT-compiled, and either way you end up holding execution state in plain JS arrays and objects. Whether you treat an array as a stack or as registers and bytecode, the real cost in a UI framework sits somewhere else: tracking dependencies, figuring out what actually changed, and touching the DOM. The theoretical gap between stack and register dispatch still exists, just not high enough on the list to optimize first.
 
-On paper, register VMs have nice properties. Coming from interpreter literature, the usual expectations are familiar:
+## What DriftJS actually kept
 
-- fewer stack push/pop operations,
-- fewer instructions for the same work,
-- and an instruction style that feels closer to CPU/register execution.
+That wrong turn still pointed me toward the idea I built DriftJS around: do the reactive bookkeeping at compile time instead of hunting for dependents at runtime.
 
-So the mental model was simple: if stack-based dispatch/execution overhead is part of the cost, a register VM should be a better foundation.
-
-It was a neat theory. It was also not the real reason.
-
-## What I found when I looked at Ember
-
-I then spent time studying Ember’s architecture to understand what was actually going on.
-
-What I took away was that the performance story was not “stack VM vs register VM.” It was Ember’s reactivity/update mechanism. I don’t want to overclaim implementation details I no longer remember precisely, but the part that stuck with me was that runtime updates involved a traversal-style mechanism (what I remember as a linked-list-like structure) to figure out what needed to change.
-
-The important lesson was this: I had blamed the wrong layer.
-
-## The real conclusion
-
-That investigation changed how I thought about VM architecture in a JavaScript framework running on top of an engine like V8.
-
-In practice, the difference between a stack VM and a register VM in this setting is much smaller than I first imagined. JavaScript is already an interpreted/JIT-compiled language, and in both designs you end up representing execution state with plain JavaScript data structures (arrays/objects) anyway. One design might use an array as a stack; another uses arrays as registers/bytecode storage.
-
-But the bigger cost center is usually not that dispatch shape. It’s the work around UI updates:
-
-- tracking dependencies/reactivity,
-- deciding what actually changed,
-- and touching the DOM.
-
-So the “register VM vs stack VM” difference did not disappear in theory, but for this kind of system it became close enough to *not be the thing to optimize first*.
-
-## The idea DriftJS kept
-
-Even though the original assumption was wrong, the exploration was useful. It nudged me toward a design that ended up in DriftJS later: **resolve reactive relationships at compile time, not by expensive runtime searching**.
-
-Drift stores a reactive binding map during compilation. The shape is basically:
+While compiling a component, DriftJS emits a list of bindings alongside the bytecode. Each entry looks like this:
 
 ```ts
-type ReactiveBindings = Map<string, Array<number>>;
-// key   -> variable name
-// value -> bytecode instruction indexes that reference that variable
-```
+type ReactiveBindingKind = "variable" | "property" | "derived" | "custom";
 
-The compiler builds this map while emitting bytecode. Then the VM receives both:
-
-- the bytecode stream, and
-- the reactive bindings map.
-
-When a value changes, Drift doesn’t need to walk a runtime structure to discover every dependent update site. It looks up the variable name, gets the instruction indexes, loops over them, and moves the VM instruction pointer (`IP`) to those positions so the relevant DOM-updating instructions run.
-
-Conceptually:
-
-```ts
-function onChange(name: string, bindings: ReactiveBindings, vm: VM) {
-  const instructionIndexes = bindings.get(name);
-  if (!instructionIndexes) return;
-
-  for (const ip of instructionIndexes) {
-    vm.runAt(ip); // jump to the bytecode that updates the DOM for this binding
-  }
+interface ReactiveBinding {
+  name: string;
+  type: ReactiveBindingKind;
+  positions: readonly number[]; // bytecode indexes that reference it
 }
 ```
 
-This is the part I liked: the compiler does the bookkeeping once, and runtime updates become a direct lookup + execution.
+When state changes on the client, the VM looks up the bindings for that variable and jumps straight back to those instruction positions in update mode instead of walking a runtime graph.
 
-## What I took from it
+## Where the simple idea got messy
 
-This was one of those useful mistakes.
+In my head, "variable name to bytecode index" sounded almost trivial. Real templates forced a bunch of extra bookkeeping back in.
 
-I started with a benchmark observation, explained it with the wrong mental model, and picked a direction (register VM) for the wrong reason. But digging into Ember corrected the model:
+If two variables change in the same tick and both point to the same instruction, the VM has to track which positions already ran so it doesn't touch the DOM twice. Object properties are noisier too, because mutating one field triggers bindings for the whole object name; the runtime has to remember the last value and check whether it actually changed before rewriting text or attributes. Derived values add ordering rules so cached results get invalidated and recomputed before anything reading them jumps.
 
-- benchmark numbers are signals, not explanations,
-- reactivity/update strategy often matters more than VM aesthetics,
-- and compile-time knowledge can remove avoidable runtime work.
+And control flow broke the flat-jump model completely. Conditionals, loops, switch blocks, and async sections can't be updated by re-running a single instruction index in place, so the runtime still tracks comment-anchored regions separately (plus per-row bindings inside loops).
 
-That correction changed how I thought about DriftJS. I still kept the register VM direction, but the reason shifted. DriftJS became an experiment in moving more UI update decisions to compile time.
+I kept the register VM direction in DriftJS, just for a different reason than I started with. The whole project turned into an experiment in seeing how much UI update work I can push into the compiler before the runtime has to take over anyway.
 
-If anything here needs clarification, or if you want to discuss the VM and reactivity trade-offs in more detail, the DriftJS repo is open for issues and discussions: [github.com/driftjs-org/driftjs/](https://github.com/driftjs-org/driftjs/).
+If you want to poke around the code or discuss the trade-offs, the repo is open at [github.com/driftjs-org/driftjs/](https://github.com/driftjs-org/driftjs/).

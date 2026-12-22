@@ -24,7 +24,7 @@ Every blog post must track when it was actually written:
   - `title`: Plain, specific title describing what the post is actually about.
   - `date`: Actual written date in `YYYY-MM-DD` format (ISO 8601, e.g., `2026-12-20`). **Never invent, guess, backdate, or silently overwrite `date`.**
   - `summary`: 1–2 direct sentences for previews and SEO metadata.
-  - `tags`: Short, lowercase array of relevant topics (e.g., `["compilers", "driftjs"]`).
+  - `tags`: Short, lowercase array of relevant topics (e.g., `["compilers", "driftjs"]`). Strictly max 4 tags per post.
 - Optional frontmatter fields:
   - `updated`: `YYYY-MM-DD`, set only when a post receives a meaningful technical revision.
   - `draft`: `true` while still in progress so unfinished posts never ship live.
@@ -82,6 +82,7 @@ Do not use any of these (or close variations):
 Before presenting any draft to the user, verify every item:
 
 - [ ] `date` is the real `YYYY-MM-DD` date supplied/confirmed by the user (and not guessed).
+- [ ] Frontmatter has strictly max 4 lowercase tags.
 - [ ] Every technical detail, number, snippet, and story is verified from real code/notes or the user—nothing invented.
 - [ ] Opens immediately with the actual problem, bug, or motivation.
 - [ ] Contains zero banned clichés, fake hype, or cookie-cutter bold-colon bullet walls.

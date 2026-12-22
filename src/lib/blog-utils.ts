@@ -14,6 +14,7 @@ export interface BlogPostMeta extends BlogFrontmatter {
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const MAX_BLOG_TAGS = 4;
 
 const BLOG_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -118,6 +119,12 @@ export function parseFrontmatter(
 
   if (!Array.isArray(raw.tags) || raw.tags.length === 0) {
     throw new Error(`Blog post "${slug}" must provide a non-empty "tags" array.`);
+  }
+
+  if (raw.tags.length > MAX_BLOG_TAGS) {
+    throw new Error(
+      `Blog post "${slug}" must have at most ${MAX_BLOG_TAGS} tags (got ${raw.tags.length}).`
+    );
   }
 
   const tags = raw.tags.map((tag) => {

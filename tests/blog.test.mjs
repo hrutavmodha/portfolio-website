@@ -105,6 +105,31 @@ test("parseFrontmatter rejects missing, malformed, and inverted dates", () => {
       "sample-post"
     )
   );
+  assert.throws(
+    () =>
+      parseFrontmatter(
+        {
+          title: "ok",
+          date: "2026-12-20",
+          summary: "ok",
+          tags: ["one", "two", "three", "four", "five"],
+        },
+        "sample-post"
+      ),
+    /at most 4 tags/
+  );
+  assert.deepEqual(
+    parseFrontmatter(
+      {
+        title: "ok",
+        date: "2026-12-20",
+        summary: "ok",
+        tags: ["one", "two", "three", "four"],
+      },
+      "sample-post"
+    ).tags,
+    ["one", "two", "three", "four"]
+  );
   assert.throws(() =>
     parseFrontmatter(
       { title: "ok", date: "2026-12-20", summary: "ok", tags: ["test"], draft: "yes" },
